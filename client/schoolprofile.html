@@ -292,6 +292,10 @@
        3-year-trend idea as the score chart, just as a table instead of a
        chart since this is compared-across-years categorical data, not a
        single trending number). */
+    .demo-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
     table.demo-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     table.demo-table th, table.demo-table td {
       padding: 0.55rem 0.75rem;
@@ -304,6 +308,9 @@
       font-weight: 700;
       color: var(--brand-text-primary);
       white-space: normal;
+      position: sticky;
+      left: 0;
+      background: var(--brand-surface);
     }
     table.demo-table thead th {
       font-size: 0.72rem;
@@ -322,6 +329,26 @@
       border-bottom: none;
     }
     table.demo-table .demo-no-data { color: var(--brand-text-secondary); opacity: 0.6; }
+
+    .comparability-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--brand-secondary);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--brand-text-primary);
+      margin-bottom: 1rem;
+    }
+    .comparability-note strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-primary);
+      margin-bottom: 0.15rem;
+    }
 
     /* Chart card (test scores) */
     .viz-card {
@@ -459,7 +486,7 @@
       <div class="header-logo" id="headerLogo">GA</div>
       <div class="header-title">
         <h1 id="headerTitle">Georgia Educational Analytics</h1>
-        <p>Publicly Available GOSA Performance Data, Explored &amp; Compared</p>
+        <p>Publicly Available GOEWS and GaDOE Performance Data, Explored &amp; Compared</p>
       </div>
     </div>
   </header>
@@ -476,9 +503,10 @@
     <div class="hero-card">
       <h2>School Profile</h2>
       <p>
-        Look up one real Georgia public school: its total enrollment, ethnicity and gender breakdown (GOSA
-        Enrollment dataset), and a 3-year trend of Georgia Milestones achievement by subject (GOSA Milestones
-        EOC/EOG datasets), compared against other schools at the same level (Elementary, Middle, or High).
+        Look up one real Georgia public school: its Fall total enrollment, ethnicity and gender breakdown
+        (GOEWS Enrollment and GaDOE Georgia Insights October FTE datasets through Fall 2026-27), and a 3-year
+        trend of Georgia Milestones achievement by subject (GOEWS and GaDOE Milestones EOC/EOG datasets through
+        2025-26), compared against other schools at the same level (Elementary, Middle, or High).
       </p>
     </div>
 
@@ -488,32 +516,32 @@
         <div class="control-box">
           <label for="profileDistrictSelect">1. County / District</label>
           <select id="profileDistrictSelect" onchange="onDistrictChanged()">
-            <option value="">— Select —</option>
+            <option value="">Select...</option>
           </select>
         </div>
         <div class="control-box">
           <label for="profileSchoolSelect">2. School</label>
           <select id="profileSchoolSelect" onchange="onSchoolChanged()" disabled>
-            <option value="">— Select a district first —</option>
+            <option value="">Select a district first</option>
           </select>
         </div>
         <hr class="controls-divider" />
         <div class="control-box">
           <label for="profileTestTypeSelect">3. Test Type</label>
           <select id="profileTestTypeSelect" onchange="onTestTypeChanged()" disabled>
-            <option value="">— Select a school first —</option>
+            <option value="">Select a school first</option>
           </select>
         </div>
         <div class="control-box">
           <label for="profileContentAreaSelect">4. Subject</label>
           <select id="profileContentAreaSelect" onchange="onContentAreaChanged()" disabled>
-            <option value="">— Select test type first —</option>
+            <option value="">Select test type first</option>
           </select>
         </div>
         <div class="control-box" id="profileGradeBox" style="display:none;">
           <label for="profileGradeSelect">5. Grade</label>
           <select id="profileGradeSelect" onchange="onGradeChanged()" disabled>
-            <option value="">— Select —</option>
+            <option value="">Select...</option>
           </select>
         </div>
         <div class="control-box">
@@ -585,7 +613,7 @@
 
     function populateDistrictDropdown() {
       const select = document.getElementById('profileDistrictSelect');
-      select.innerHTML = '<option value="">— Select —</option>';
+      select.innerHTML = '<option value="">Select...</option>';
       if (!window.GEORGIA_GOSA_MASTER || !window.GEORGIA_GOSA_MASTER.districts) return;
       window.GEORGIA_GOSA_MASTER.districts.forEach(d => {
         if (!d.schools || !d.schools.length) return;
@@ -603,14 +631,14 @@
       resetTestScoreControls();
 
       if (!districtCode) {
-        schoolSelect.innerHTML = '<option value="">— Select a district first —</option>';
+        schoolSelect.innerHTML = '<option value="">Select a district first</option>';
         schoolSelect.disabled = true;
         renderPrompt();
         return;
       }
 
       const district = window.GEORGIA_GOSA_MASTER.districts.find(d => d.code === districtCode);
-      schoolSelect.innerHTML = '<option value="">— Select —</option>';
+      schoolSelect.innerHTML = '<option value="">Select...</option>';
       schoolSelect.disabled = false;
       (district && district.schools || []).slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => {
         const opt = document.createElement('option');
@@ -640,7 +668,7 @@
       renderSchoolProfile(); // header + demographics render immediately; Test Type stays "checking" until coverage resolves
 
       const testTypeSelect = document.getElementById('profileTestTypeSelect');
-      testTypeSelect.innerHTML = '<option value="">Checking available data…</option>';
+      testTypeSelect.innerHTML = '<option value="">Checking available data...</option>';
       testTypeSelect.disabled = true;
 
       const fetchToken = ++LATEST_COVERAGE_FETCH_TOKEN;
@@ -703,9 +731,9 @@
       SELECTED_CONTENT_AREA = '';
       SELECTED_GRADE = '';
       const testTypeSelect = document.getElementById('profileTestTypeSelect');
-      testTypeSelect.innerHTML = '<option value="">— Select a school first —</option>';
+      testTypeSelect.innerHTML = '<option value="">Select a school first</option>';
       testTypeSelect.disabled = true;
-      resetContentAreaSelect('— Select test type first —');
+      resetContentAreaSelect('Select test type first');
       resetGradeSelect();
     }
 
@@ -719,7 +747,7 @@
       const box = document.getElementById('profileGradeBox');
       const select = document.getElementById('profileGradeSelect');
       box.style.display = 'none';
-      select.innerHTML = '<option value="">— Select —</option>';
+      select.innerHTML = '<option value="">Select...</option>';
       select.disabled = true;
     }
 
@@ -728,7 +756,7 @@
     // above -- e.g. a pure elementary school won't even show EOC.
     function populateTestTypeDropdown(coverage) {
       const select = document.getElementById('profileTestTypeSelect');
-      const options = ['<option value="">— Select —</option>'];
+      const options = ['<option value="">Select...</option>'];
       if (coverage.EOC && Object.keys(coverage.EOC).length) options.push('<option value="EOC">End of Course (EOC)</option>');
       if (coverage.EOG && Object.keys(coverage.EOG).length) options.push('<option value="EOG">End of Grade (EOG)</option>');
 
@@ -748,7 +776,7 @@
 
       const contentAreaSelect = document.getElementById('profileContentAreaSelect');
       if (!SELECTED_TEST_TYPE) {
-        resetContentAreaSelect('— Select test type first —');
+        resetContentAreaSelect('Select test type first');
         renderPrompt();
         return;
       }
@@ -758,7 +786,7 @@
       // itself has a real reported "All Students" score for it.
       const coverage = SCHOOL_COVERAGE_CACHE[SELECTED_SCHOOL.code];
       const areas = (coverage && coverage[SELECTED_TEST_TYPE]) ? Object.keys(coverage[SELECTED_TEST_TYPE]).sort() : [];
-      contentAreaSelect.innerHTML = '<option value="">— Select —</option>';
+      contentAreaSelect.innerHTML = '<option value="">Select...</option>';
       areas.forEach(area => {
         const opt = document.createElement('option');
         opt.value = area; opt.innerText = area;
@@ -802,7 +830,7 @@
         renderPrompt();
         return;
       }
-      select.innerHTML = '<option value="">— Select —</option>' +
+      select.innerHTML = '<option value="">Select...</option>' +
         available.map(g => `<option value="${g}">${GRADE_LABELS[g]}</option>`).join('');
       renderPrompt();
     }
@@ -882,14 +910,15 @@
       `;
     }
 
-    // Matches YEAR_FILES in build_school_profile_enrollment.py -- update
-    // both together if that script's 3-year window ever shifts.
-    const ENROLLMENT_YEARS = ['2022-23', '2023-24', '2024-25'];
+    // Matches YEAR_SOURCES in build_school_profile_enrollment.py -- update
+    // both together when new Fall FTE snapshots are published.
+    const ENROLLMENT_YEARS = ['2023-24', '2024-25', '2025-26', '2026-27'];
+    const ENROLLMENT_YEAR_LABELS = { '2026-27': '2026-27 (Fall)' };
 
-    // GOSA publishes only percentages for race/gender breakdowns, never raw
-    // counts -- the "~N" figure here is computed client-side (real % x real
-    // total enrollment) and always shown with a "~" and the source percentage
-    // alongside it, so it reads as an estimate, never as a GOSA-published exact count.
+    // GOEWS and GaDOE publish percentages for race/gender breakdowns; the
+    // "~N" figure here is computed client-side (real % x real total enrollment)
+    // and always shown with a "~" and the source percentage alongside it so it
+    // reads as an estimate, never as a published exact subgroup count.
     function demoTableRow(label, key, yearsData) {
       const cells = yearsData.map(rec => {
         if (!rec) return '<td class="demo-no-data">No data</td>';
@@ -921,38 +950,40 @@
         return `
           <div class="no-data-card">
             <strong>No enrollment record available</strong>
-            This school has no real enrollment/demographic data on record.
+            This school has no real enrollment or demographic data on record.
           </div>
         `;
       }
 
       const anyPartial = yearsData.some(rec => rec && rec.enrollmentPartial);
-      const headerCells = ENROLLMENT_YEARS.map(y => `<th scope="col">${y}</th>`).join('');
+      const headerCells = ENROLLMENT_YEARS.map(y => `<th scope="col">${ENROLLMENT_YEAR_LABELS[y] || y}</th>`).join('');
       const colspan = ENROLLMENT_YEARS.length + 1;
 
       return `
         <div class="stats-grid">
           <div class="stat-box">
             <h3>Enrollment &amp; Demographics</h3>
-            <div class="stat-box-sub">Real GOSA Enrollment dataset — total enrollment is exact; race/gender figures are "~estimated count (real GOSA %)", since GOSA publishes percentages only, not raw counts</div>
+            <div class="stat-box-sub">Real GOEWS Enrollment (2023-24, 2024-25) and GaDOE Georgia Insights October FTE Enrollment (2025-26, Fall 2026-27). Total enrollment is exact; race and gender figures show "~estimated count (official %)".</div>
 
-            <table class="demo-table">
-              <thead><tr><th scope="col"></th>${headerCells}</tr></thead>
-              <tbody>
-                ${demoTotalRow(yearsData)}
-                <tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">Race / Ethnicity</th></tr>
-                ${demoTableRow('Asian', 'pctAsian', yearsData)}
-                ${demoTableRow('Amer. Indian/Native', 'pctNative', yearsData)}
-                ${demoTableRow('Black', 'pctBlack', yearsData)}
-                ${demoTableRow('Hispanic', 'pctHispanic', yearsData)}
-                ${demoTableRow('Multiracial', 'pctMultiracial', yearsData)}
-                ${demoTableRow('White', 'pctWhite', yearsData)}
-                <tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">Gender</th></tr>
-                ${demoTableRow('Male', 'pctMale', yearsData)}
-                ${demoTableRow('Female', 'pctFemale', yearsData)}
-              </tbody>
-            </table>
-            ${anyPartial ? '<p class="suppressed-note" style="margin-top:0.75rem;">* Total enrollment that year is a real but partial sum — some grade-level counts were suppressed by GOSA for privacy.</p>' : ''}
+            <div class="demo-table-wrap" tabindex="0" role="region" aria-label="School enrollment and demographics by year">
+              <table class="demo-table">
+                <thead><tr><th scope="col"></th>${headerCells}</tr></thead>
+                <tbody>
+                  ${demoTotalRow(yearsData)}
+                  <tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">Race / Ethnicity</th></tr>
+                  ${demoTableRow('Asian', 'pctAsian', yearsData)}
+                  ${demoTableRow('Amer. Indian/Native', 'pctNative', yearsData)}
+                  ${demoTableRow('Black', 'pctBlack', yearsData)}
+                  ${demoTableRow('Hispanic', 'pctHispanic', yearsData)}
+                  ${demoTableRow('Multiracial', 'pctMultiracial', yearsData)}
+                  ${demoTableRow('White', 'pctWhite', yearsData)}
+                  <tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">Gender</th></tr>
+                  ${demoTableRow('Male', 'pctMale', yearsData)}
+                  ${demoTableRow('Female', 'pctFemale', yearsData)}
+                </tbody>
+              </table>
+            </div>
+            ${anyPartial ? '<p class="suppressed-note" style="margin-top:0.75rem;">* Total enrollment that year is a real partial sum where select grade-level counts were suppressed for student privacy.</p>' : ''}
           </div>
         </div>
       `;
@@ -963,7 +994,7 @@
       const testType = SELECTED_TEST_TYPE, contentArea = SELECTED_CONTENT_AREA, grade = SELECTED_GRADE;
       const fetchToken = ++LATEST_FETCH_TOKEN;
 
-      ensureScoreChartArea().innerHTML = '<div class="no-data-card">Loading…</div>';
+      ensureScoreChartArea().innerHTML = '<div class="no-data-card">Loading...</div>';
 
       const years = (REG_META[testType].years || []).slice().sort().reverse();
       const anchorIdx = years.findIndex(y => (REG_META[testType].contentAreasByYear[y] || []).includes(contentArea));
@@ -1024,6 +1055,12 @@
         return;
       }
 
+      const compNotes = (MILESTONES_META && MILESTONES_META.comparabilityNotes && MILESTONES_META.comparabilityNotes['2025-26']) || {};
+      const compNoteText = chartData.some(d => d.year === '2025-26') ? compNotes[SELECTED_CONTENT_AREA] : null;
+      const compBanner = compNoteText
+        ? `<div class="comparability-note"><strong>GaDOE 2025-26 Baseline Notice:</strong> ${compNoteText}</div>`
+        : '';
+
       // Grouped bar: for each year, 3 bars side by side -- this school, its
       // district's same-level average, and the statewide same-level average
       // -- so the school's standing against both comparison groups is
@@ -1033,7 +1070,7 @@
       const plotH = height - margin.top - margin.bottom;
       const n = chartData.length;
       const colW = plotW / n;
-      const barW = 24; // mark spec: bars ≤24px thick
+      const barW = 24; // mark spec: bars <= 24px thick
       const barGap = 4; // surface-gap between bars in the same year's group
       const groupW = barW * 3 + barGap * 2;
       const toY = y => margin.top + plotH - (y / 100) * plotH;
@@ -1079,9 +1116,10 @@
 
       container.innerHTML = `
         <div class="viz-card">
+          ${compBanner}
           <div class="viz-header">
             <div class="viz-header-titles">
-              <h2>${SELECTED_TEST_TYPE} — ${SELECTED_CONTENT_AREA}, ${GRADE_LABELS[SELECTED_GRADE] || SELECTED_GRADE}</h2>
+              <h2>${SELECTED_TEST_TYPE}: ${SELECTED_CONTENT_AREA}, ${GRADE_LABELS[SELECTED_GRADE] || SELECTED_GRADE}</h2>
               <p>% Met + Exceeded on Georgia Milestones, most recent ${chartData.length} year${chartData.length === 1 ? '' : 's'} on record for ${s.name}</p>
             </div>
           </div>
@@ -1122,10 +1160,10 @@
 
       return `
         <div class="stats-table-card">
-          <h2>Peer Schools — ${s.level} Level (${latest.year})</h2>
+          <h2>Peer Schools (${s.level} Level, ${latest.year})</h2>
           <p>Every real ${s.level.toLowerCase()} school ${scopeLabel} with a reported ${SELECTED_TEST_TYPE} ${SELECTED_CONTENT_AREA} (${GRADE_LABELS[SELECTED_GRADE] || SELECTED_GRADE}) result for ${latest.year}, excluding ${s.name} itself.</p>
           <button class="data-table-toggle" id="peerTableToggle" onclick="togglePeerTable()" aria-expanded="false" aria-controls="peerTableWrap">Show ${rows.length} peer schools as a table</button>
-          <div class="school-table-wrap" id="peerTableWrap">
+          <div class="school-table-wrap" id="peerTableWrap" tabindex="0" role="region" aria-label="Peer schools comparison">
             <table class="school-table">
               <thead><tr><th scope="col">School</th><th scope="col">District</th><th scope="col">% Met + Exceeded</th></tr></thead>
               <tbody>${bodyRows}</tbody>

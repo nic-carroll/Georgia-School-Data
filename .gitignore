@@ -15,8 +15,10 @@ node_modules/
 dist/
 build/
 
-# OS cruft
+# OS & Python bytecode cruft
 .DS_Store
+__pycache__/
+*.py[cod]
 
 # Logs
 *.log
@@ -29,6 +31,9 @@ npm-debug.log*
 server/data/gosa/**/*.csv
 server/data/gosa/**/*.xls
 server/data/gosa/**/*.xlsx
+server/data/gosa/**/*.zip
+server/data/gosa/**/*.pdf
+server/data/gosa/**/*.txt
 
 # Pre-aggregated Milestones (EOC/EOG) drilldown chunks — regenerate with
 # server/scripts/build_milestones_dashboard_data.py. The server-side copy is

@@ -1,14 +1,6 @@
 {
   "EOC": {
     "contentAreasByYear": {
-      "2020-21": [
-        "Algebra I",
-        "American Literature and Composition",
-        "Biology",
-        "Coordinate Algebra",
-        "Physical Science",
-        "US History"
-      ],
       "2021-22": [
         "Algebra I",
         "American Literature and Composition",
@@ -36,29 +28,15 @@
         "American Literature and Composition",
         "Biology",
         "US History"
+      ],
+      "2025-26": [
+        "Algebra: Concepts and Connections",
+        "Biology",
+        "Literature and Composition II",
+        "US History"
       ]
     },
     "gradesByContentAreaYear": {
-      "2020-21": {
-        "Algebra I": [
-          "ALL"
-        ],
-        "American Literature and Composition": [
-          "ALL"
-        ],
-        "Biology": [
-          "ALL"
-        ],
-        "Coordinate Algebra": [
-          "ALL"
-        ],
-        "Physical Science": [
-          "ALL"
-        ],
-        "US History": [
-          "ALL"
-        ]
-      },
       "2021-22": {
         "Algebra I": [
           "ALL"
@@ -126,24 +104,32 @@
         "US History": [
           "ALL"
         ]
+      },
+      "2025-26": {
+        "Algebra: Concepts and Connections": [
+          "ALL"
+        ],
+        "Biology": [
+          "ALL"
+        ],
+        "Literature and Composition II": [
+          "ALL"
+        ],
+        "US History": [
+          "ALL"
+        ]
       }
     },
     "years": [
-      "2020-21",
       "2021-22",
       "2022-23",
       "2023-24",
-      "2024-25"
+      "2024-25",
+      "2025-26"
     ]
   },
   "EOG": {
     "contentAreasByYear": {
-      "2020-21": [
-        "English Language Arts",
-        "Mathematics",
-        "Science",
-        "Social Studies"
-      ],
       "2021-22": [
         "English Language Arts",
         "Mathematics",
@@ -171,38 +157,16 @@
         "Physical Science",
         "Science",
         "Social Studies"
+      ],
+      "2025-26": [
+        "English Language Arts",
+        "Mathematics",
+        "Physical Science",
+        "Science",
+        "Social Studies"
       ]
     },
     "gradesByContentAreaYear": {
-      "2020-21": {
-        "English Language Arts": [
-          "03",
-          "04",
-          "05",
-          "06",
-          "07",
-          "08",
-          "ALL"
-        ],
-        "Mathematics": [
-          "03",
-          "04",
-          "05",
-          "06",
-          "07",
-          "08",
-          "ALL"
-        ],
-        "Science": [
-          "05",
-          "08",
-          "ALL"
-        ],
-        "Social Studies": [
-          "08",
-          "ALL"
-        ]
-      },
       "2021-22": {
         "English Language Arts": [
           "03",
@@ -334,15 +298,47 @@
           "08",
           "ALL"
         ]
+      },
+      "2025-26": {
+        "English Language Arts": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "ALL"
+        ],
+        "Mathematics": [
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08",
+          "ALL"
+        ],
+        "Physical Science": [
+          "08",
+          "ALL"
+        ],
+        "Science": [
+          "05",
+          "08",
+          "ALL"
+        ],
+        "Social Studies": [
+          "08",
+          "ALL"
+        ]
       }
     },
     "years": [
-      "2020-21",
       "2021-22",
       "2022-23",
       "2023-24",
-      "2024-25"
+      "2024-25",
+      "2025-26"
     ]
-  },
-  "generatedAt": "generated-by-regression_analysis.py"
+  }
 }

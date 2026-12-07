@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Georgia Educational Analytics | GOSA 5-Year Data Portal</title>
+  <title>Georgia Educational Analytics | GOEWS and GaDOE 5-Year Data Portal</title>
   
   <!-- Fonts preloads -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -124,7 +124,7 @@
     .page-nav a:hover:not(.active) { color: var(--brand-text-primary); }
 
     /* ===================================================================
-       DEV-ONLY: brand preview widget. Not part of the production site —
+       DEV-ONLY: brand preview widget. Not part of the production site;
        a real deployment ships pre-branded for one district/institution,
        so there is nothing to switch. Delete this whole block (and the
        #devPreviewWidget markup + switchTheme() call site) before launch.
@@ -270,7 +270,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      min-width: 0; /* allow shrinking below the <select>'s intrinsic content width — otherwise a long option (e.g. "Algebra: Concepts and Connections") blows out the whole grid track past 1fr */
+      min-width: 0; /* allow shrinking below the <select>'s intrinsic content width; otherwise a long option (e.g. "Algebra: Concepts and Connections") blows out the whole grid track past 1fr */
     }
 
     .control-box label {
@@ -305,7 +305,7 @@
       margin: 0.25rem 0;
     }
 
-    /* Selection summary bar — sticks to the top of the viewport while
+    /* Selection summary bar: sticks to the top of the viewport while
        scrolling through the stat boxes below, so the drilldown you picked
        stays visible instead of scrolling out of view above the fold. */
     .selection-summary-bar {
@@ -329,7 +329,7 @@
       font-weight: 600;
     }
 
-    /* Honest "no data" state — dashed border deliberately looks different
+    /* Honest "no data" state: dashed border deliberately looks different
        from a real stat box. See CLAUDE.md Recurring Mistakes Ledger: never
        show fabricated numbers when real data isn't available for a selection. */
     .no-data-card {
@@ -348,7 +348,7 @@
       margin-bottom: 0.4rem;
     }
 
-    /* Boxes stack full-width now — each holds a School/District/State
+    /* Boxes stack full-width now; each holds a School/District/State
        comparison table, which needs more horizontal room than two
        side-by-side single-column boxes could give it. */
     .stats-grid {
@@ -611,12 +611,32 @@
     .highlight-target-row td {
       color: #991B1B;
     }
+
+    .comparability-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--brand-secondary);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--brand-text-primary);
+    }
+
+    .comparability-note strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-primary);
+      margin-bottom: 0.2rem;
+    }
   </style>
 </head>
 <body>
 
   <!-- =================================================================
-       DEV-ONLY: brand preview widget. Remove before production launch —
+       DEV-ONLY: brand preview widget. Remove before production launch;
        see the matching comment on .dev-preview-widget in <style> above.
        ================================================================= -->
   <div class="dev-preview-widget" id="devPreviewWidget">
@@ -627,13 +647,13 @@
     </select>
   </div>
 
-  <!-- Top Header Navigation (production chrome — single brand per deployment) -->
+  <!-- Top Header Navigation (production chrome: single brand per deployment) -->
   <header class="app-header">
     <div class="header-branding">
       <div class="header-logo" id="headerLogo">GA</div>
       <div class="header-title">
         <h1 id="headerTitle">Georgia Educational Analytics</h1>
-        <p>Publicly Available GOSA Performance Data, Explored &amp; Compared</p>
+        <p>Publicly Available GOEWS and GaDOE Performance Data, Explored &amp; Compared</p>
       </div>
     </div>
   </header>
@@ -652,20 +672,22 @@
     <div class="hero-card">
       <h2>Welcome to your district's data portal</h2>
       <p>
-        This dashboard is built on data already published by the Georgia Office of Student Achievement
-        (GOSA) — assessment results, attendance, graduation rates, and financial efficiency metrics that
-        every school and district in Georgia reports publicly each year. Nothing here is private or new;
-        this tool exists to make that public data easier to explore, compare, and share.
+        This dashboard is built on public education datasets published by the Governor's Office of
+        Education and Workforce Strategy (GOEWS, formerly GOSA) and the Georgia Department of Education
+        (GaDOE) Georgia Insights portal, including Georgia Milestones assessment results, attendance,
+        enrollment, graduation rates, and financial efficiency metrics reported across Georgia each year.
+        Nothing here is private or synthetic; this tool makes official state data easier to explore,
+        compare, and share.
       </p>
       <p>
-        It's built for schools, districts, and universities to stand up their <strong>own branded version</strong>
-        of this dashboard — same underlying data, styled with your colors and name — so you can put clear,
+        It is built for schools, districts, and universities to stand up their <strong>own branded version</strong>
+        of this dashboard (same underlying state data, styled with your colors and name) so you can put clear,
         credible performance data in front of your community without building a reporting tool from scratch.
       </p>
       <div class="hero-points">
         <div class="hero-point">
           <h3>PUBLIC DATA, NO GUESSWORK</h3>
-          <p>Every number traces back to a GOSA dataset — no estimates, no placeholders.</p>
+          <p>Every number traces back to an official GOEWS or GaDOE dataset, with zero estimates or placeholders.</p>
         </div>
         <div class="hero-point">
           <h3>DRILL DOWN TO THE DETAIL</h3>
@@ -673,7 +695,7 @@
         </div>
         <div class="hero-point">
           <h3>BRANDED FOR YOUR SITE</h3>
-          <p>Swap colors, name, and logo per district or institution — same data underneath.</p>
+          <p>Swap colors, name, and logo per district or institution while keeping the same verified data underneath.</p>
         </div>
       </div>
     </div>
@@ -703,7 +725,7 @@
         <div class="control-box">
           <label for="schoolSelect">3. Target School</label>
           <select id="schoolSelect" onchange="onSchoolChanged(this.value)">
-            <option value="">— Select a district first —</option>
+            <option value="">Select a district first</option>
           </select>
         </div>
 
@@ -713,7 +735,7 @@
         <div class="control-box">
           <label for="testTypeSelect">4. Test Type</label>
           <select id="testTypeSelect" onchange="onYearOrTestTypeChanged()">
-            <option value="">— Select —</option>
+            <option value="">Select...</option>
             <option value="EOC">End of Course (EOC)</option>
             <option value="EOG">End of Grade (EOG)</option>
           </select>
@@ -723,7 +745,7 @@
         <div class="control-box">
           <label for="contentAreaSelect">5. Content Area</label>
           <select id="contentAreaSelect" onchange="onContentAreaChanged()">
-            <!-- Populated dynamically — only areas this district actually has real data for -->
+            <!-- Populated dynamically: only areas this district actually has real data for -->
           </select>
         </div>
 
@@ -731,7 +753,7 @@
         <div class="control-box">
           <label for="gradeLevelSelect">6. Grade Level</label>
           <select id="gradeLevelSelect" onchange="onGradeLevelChanged()">
-            <!-- Populated dynamically — only grades this district/content area actually has real data for -->
+            <!-- Populated dynamically: only grades this district/content area actually has real data for -->
           </select>
         </div>
 
@@ -739,19 +761,19 @@
         <div class="control-box">
           <label for="subgroupSelect">7. Student Subgroup</label>
           <select id="subgroupSelect" onchange="onSelectionChanged()">
-            <!-- Populated from real GOSA subgroup categories, "All Students" first -->
+            <!-- Populated from real state subgroup categories, "All Students" first -->
           </select>
         </div>
       </div>
     </div>
 
-    <!-- Selection summary — always visible -->
+    <!-- Selection summary (always visible) -->
     <div class="selection-summary-bar" id="selectionSummary">
       <!-- Rendered dynamically -->
     </div>
 
     <!-- Results: either the two stat boxes, or an honest "not available" card.
-         Never both, never fabricated numbers — see CLAUDE.md Recurring Mistakes Ledger. -->
+         Never both, never fabricated numbers; see CLAUDE.md Recurring Mistakes Ledger. -->
     <div id="resultsArea">
       <!-- Rendered dynamically -->
     </div>
@@ -763,7 +785,7 @@
     let ALL_SCHOOLS = [];
     let SELECTED_DISTRICT = null;
     let SELECTED_SCHOOL = null;
-    let META = null; // loaded from data/milestones/_meta.json — real years (Content Area/Grade/Subgroup now come from real per-district coverage instead, see COVERAGE_CACHE)
+    let META = null; // loaded from data/milestones/_meta.json: real years (Content Area/Grade/Subgroup come from real per-district coverage, see COVERAGE_CACHE)
     const DATA_CACHE = {}; // "<districtCode>__<testType>_<year>" -> parsed chunk JSON, or null if fetch failed
     const COVERAGE_CACHE = {}; // same keys as DATA_CACHE -> parseChunkCoverage(chunk) result, or null
     let LATEST_FETCH_TOKEN = 0; // guards against an in-flight results fetch resolving after a newer selection
@@ -786,22 +808,22 @@
         GOSA_DISTRICTS = window.GEORGIA_GOSA_MASTER.districts;
         ALL_SCHOOLS = window.GEORGIA_GOSA_MASTER.allSchools || [];
       }
-      // Every dropdown, including this one, starts on a blank "— Select —"
-      // option — see populateDistrictsDropdown() for why.
+      // Every dropdown, including this one, starts on a blank "Select..."
+      // option; see populateDistrictsDropdown() for why.
       populateDistrictsDropdown();
 
       try {
         const resp = await fetch('data/milestones/_meta.json');
         META = await resp.json();
       } catch (e) {
-        console.error('Could not load data/milestones/_meta.json — drilldown will be unable to show real availability.', e);
-        META = { EOC: { years: [] }, EOG: { years: [] } };
+        console.error('Could not load data/milestones/_meta.json: drilldown will be unable to show real availability.', e);
+        META = { EOC: { years: [] }, EOG: { years: [] }, comparabilityNotes: {} };
       }
 
       populateYearDropdown();
-      document.getElementById('contentAreaSelect').innerHTML = '<option value="">— Select district, test type & year first —</option>';
-      resetGradeToPlaceholder('— Select content area first —');
-      resetSubgroupToPlaceholder('— Select content area & grade first —');
+      document.getElementById('contentAreaSelect').innerHTML = '<option value="">Select district, test type &amp; year first</option>';
+      resetGradeToPlaceholder('Select content area first');
+      resetSubgroupToPlaceholder('Select content area &amp; grade first');
       refreshResults();
     }
 
@@ -810,10 +832,10 @@
     // silently landed on "no data" (e.g. an elementary school + EOC) and
     // looked like the page was broken. Forcing an explicit choice at every
     // step means results only ever appear once the visitor picked a real,
-    // complete combination — there's no ambiguity about why nothing's showing.
+    // complete combination, so there is no ambiguity about why nothing is showing.
     function populateDistrictsDropdown() {
       const select = document.getElementById('districtSelect');
-      select.innerHTML = '<option value="">— Select —</option>';
+      select.innerHTML = '<option value="">Select...</option>';
 
       GOSA_DISTRICTS.forEach(d => {
         const opt = document.createElement('option');
@@ -823,7 +845,7 @@
       });
     }
 
-    // District no longer just populates the School list — it also drives
+    // District not only populates the School list, it also drives
     // real per-district Content Area/Grade/Subgroup coverage (see
     // refreshContentAreaGradeSubgroupOptions), since neither can be derived
     // without knowing which district's data chunk to inspect.
@@ -836,8 +858,11 @@
       refreshResults();
     }
 
-    function onSchoolChanged(schoolName) {
-      SELECTED_SCHOOL = schoolName ? (ALL_SCHOOLS.find(s => s.name === schoolName) || null) : null;
+    function onSchoolChanged(schoolValue) {
+      const pool = (SELECTED_DISTRICT && SELECTED_DISTRICT.schools) ? SELECTED_DISTRICT.schools : ALL_SCHOOLS;
+      SELECTED_SCHOOL = schoolValue
+        ? (pool.find(s => s.code === schoolValue || s.name === schoolValue) || null)
+        : null;
       refreshResults();
     }
 
@@ -852,7 +877,7 @@
     }
 
     // Real per-district coverage derived from an already-fetched chunk's
-    // real keys — "<CONTENT_AREA>|<GRADE>|<SUBGROUP>|<ENTITY>". A STATE-only
+    // real keys: "<CONTENT_AREA>|<GRADE>|<SUBGROUP>|<ENTITY>". A STATE-only
     // row doesn't count as "this district has it" (Georgia overall could
     // have data for a course this district's schools never took), so STATE
     // rows are skipped; DISTRICT and real school INSTN_NUMBER entities both
@@ -894,30 +919,30 @@
       return { chunk, coverage: COVERAGE_CACHE[chunkKey] };
     }
 
-    // Content Area options (and, once one's picked, Grade — see
-    // onContentAreaChanged — and Subgroup — see onGradeLevelChanged) are
+    // Content Area options (and, once one is picked, Grade in
+    // onContentAreaChanged and Subgroup in onGradeLevelChanged) are
     // derived from this district's REAL per-chunk coverage, never a
     // statewide list, so a visitor can never land on a combination this
     // district has zero real data for. Requires District+TestType+Year all
-    // known first (a course's real offering varies district to district —
-    // there's no honest "district-agnostic" Content Area list to fall back
-    // to), so this shows a clear "pick these first" placeholder until then.
+    // known first (a course's real offering varies district to district, so
+    // there is no honest "district-agnostic" Content Area list to fall back
+    // to), showing a clear "pick these first" placeholder until then.
     async function refreshContentAreaGradeSubgroupOptions() {
       const testType = document.getElementById('testTypeSelect').value;
       const year = document.getElementById('yearSelect').value;
       const contentAreaSelect = document.getElementById('contentAreaSelect');
       const coverageToken = ++LATEST_COVERAGE_TOKEN;
 
-      resetGradeToPlaceholder('— Select content area first —');
-      resetSubgroupToPlaceholder('— Select content area & grade first —');
+      resetGradeToPlaceholder('Select content area first');
+      resetSubgroupToPlaceholder('Select content area &amp; grade first');
 
       if (!SELECTED_DISTRICT || !testType || !year) {
-        contentAreaSelect.innerHTML = '<option value="">— Select district, test type & year first —</option>';
+        contentAreaSelect.innerHTML = '<option value="">Select district, test type &amp; year first</option>';
         refreshSchoolOptions(null);
         return;
       }
 
-      contentAreaSelect.innerHTML = '<option value="">Checking available data…</option>';
+      contentAreaSelect.innerHTML = '<option value="">Checking available data...</option>';
       contentAreaSelect.disabled = true;
 
       const { coverage } = await ensureChunkLoaded(SELECTED_DISTRICT.code, testType, year);
@@ -932,7 +957,7 @@
         return;
       }
 
-      contentAreaSelect.innerHTML = '<option value="">— Select —</option>';
+      contentAreaSelect.innerHTML = '<option value="">Select...</option>';
       areas.forEach(area => {
         const opt = document.createElement('option');
         opt.value = area;
@@ -940,7 +965,7 @@
         contentAreaSelect.appendChild(opt);
       });
 
-      // District+TestType+Year known, no Content Area/Grade chosen yet —
+      // District+TestType+Year known, no Content Area/Grade chosen yet:
       // any school with a real record anywhere in this chunk qualifies.
       refreshSchoolOptions(coverage);
     }
@@ -952,22 +977,22 @@
       const gradeLevelSelect = document.getElementById('gradeLevelSelect');
       const coverage = SELECTED_DISTRICT ? COVERAGE_CACHE[`${SELECTED_DISTRICT.code}__${testType}_${year}`] : null;
 
-      resetSubgroupToPlaceholder('— Select content area & grade first —');
+      resetSubgroupToPlaceholder('Select content area &amp; grade first');
 
       if (!contentArea || !coverage) {
-        resetGradeToPlaceholder('— Select content area first —');
+        resetGradeToPlaceholder('Select content area first');
         refreshSchoolOptions(coverage);
         refreshResults();
         return;
       }
 
       const grades = coverage[contentArea] ? Object.keys(coverage[contentArea]) : [];
-      gradeLevelSelect.innerHTML = '<option value="">— Select —</option>';
+      gradeLevelSelect.innerHTML = '<option value="">Select...</option>';
       // "ALL" first (the common case) if present, then real grades in order.
       [...grades].sort((a, b) => (a === 'ALL' ? -1 : b === 'ALL' ? 1 : a.localeCompare(b))).forEach(g => {
         const opt = document.createElement('option');
         opt.value = g;
-        opt.innerText = g === 'ALL' ? (testType === 'EOC' ? 'All Grades (course-based)' : 'All Grades (03-08 combined)') : `Grade ${parseInt(g, 10)}`;
+        opt.innerText = g === 'ALL' ? (testType === 'EOC' ? 'All Grades (course-based)' : 'All Grades (03 to 08 combined)') : `Grade ${parseInt(g, 10)}`;
         gradeLevelSelect.appendChild(opt);
       });
       gradeLevelSelect.disabled = false;
@@ -986,7 +1011,7 @@
       const coverage = SELECTED_DISTRICT ? COVERAGE_CACHE[`${SELECTED_DISTRICT.code}__${testType}_${year}`] : null;
 
       if (!grade || !contentArea || !coverage) {
-        resetSubgroupToPlaceholder('— Select content area & grade first —');
+        resetSubgroupToPlaceholder('Select content area &amp; grade first');
         refreshSchoolOptions(coverage, contentArea);
         refreshResults();
         return;
@@ -995,9 +1020,9 @@
       const entry = coverage[contentArea] && coverage[contentArea][grade];
       const subgroups = entry ? Array.from(entry.subgroups) : [];
 
-      subgroupSelect.innerHTML = '<option value="">— Select —</option>';
-      // "All Students" sorts first among the real options — still has to be
-      // explicitly clicked, but it's the obvious first thing to reach for.
+      subgroupSelect.innerHTML = '<option value="">Select...</option>';
+      // "All Students" sorts first among the real options; still has to be
+      // explicitly clicked, so it is the obvious first thing to reach for.
       const ordered = subgroups.includes('All Students')
         ? ['All Students', ...subgroups.filter(s => s !== 'All Students').sort()]
         : subgroups.sort();
@@ -1014,24 +1039,23 @@
     }
 
     // Filters the School dropdown down to schools with a real record for
-    // however much of Content Area/Grade has been chosen so far — "any real
+    // however much of Content Area/Grade has been chosen so far ("any real
     // entity in this district's chunk" once just District+TestType+Year are
-    // known, narrowing further as Content Area then Grade are picked. If
+    // known, narrowing further as Content Area then Grade are picked). If
     // the currently-selected school no longer has data for a stricter
-    // selection, it's cleared rather than left silently stale — same
-    // "require explicit selection on every dropdown" rule this page already
-    // follows elsewhere.
+    // selection, it is cleared rather than left silently stale, following the
+    // "require explicit selection on every dropdown" rule across this page.
     function refreshSchoolOptions(coverage, contentArea, grade) {
       const schoolSelect = document.getElementById('schoolSelect');
 
       if (!SELECTED_DISTRICT) {
-        schoolSelect.innerHTML = '<option value="">— Select a district first —</option>';
+        schoolSelect.innerHTML = '<option value="">Select a district first</option>';
         return;
       }
 
       let validSchools;
       if (!coverage) {
-        // Chunk not loaded yet (Test Type/Year not both set) — unfiltered.
+        // Chunk not loaded yet (Test Type/Year not both set): unfiltered.
         validSchools = SELECTED_DISTRICT.schools;
       } else {
         const validInstnNumbers = new Set();
@@ -1046,25 +1070,25 @@
       }
 
       const stillValid = !SELECTED_SCHOOL || validSchools.some(s => s.code === SELECTED_SCHOOL.code);
-      populateSchoolOptionsFrom(validSchools, stillValid ? null : '— Select — (previous school has no data for this selection)');
+      populateSchoolOptionsFrom(validSchools, stillValid ? null : 'Select... (previous school has no data for this selection)');
       if (!stillValid) SELECTED_SCHOOL = null;
     }
 
     function populateSchoolOptionsFrom(schools, placeholderNote) {
       const schoolSelect = document.getElementById('schoolSelect');
-      schoolSelect.innerHTML = `<option value="">${placeholderNote || '— Select —'}</option>`;
+      schoolSelect.innerHTML = `<option value="">${placeholderNote || 'Select...'}</option>`;
       schools.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(s => {
         const opt = document.createElement('option');
-        opt.value = s.name;
+        opt.value = s.code;
         opt.innerText = s.name;
         schoolSelect.appendChild(opt);
       });
       if (SELECTED_SCHOOL && schools.some(s => s.code === SELECTED_SCHOOL.code)) {
-        schoolSelect.value = SELECTED_SCHOOL.name;
+        schoolSelect.value = SELECTED_SCHOOL.code;
       }
     }
 
-    // Year and Test Type both gate which real Content Areas exist — see
+    // Year and Test Type both gate which real Content Areas exist; see
     // refreshContentAreaGradeSubgroupOptions(), which does the actual work
     // (derived from this district's real coverage, not a static list).
     async function onYearOrTestTypeChanged() {
@@ -1074,9 +1098,9 @@
 
     function populateYearDropdown() {
       const select = document.getElementById('yearSelect');
-      select.innerHTML = '<option value="">— Select —</option>';
+      select.innerHTML = '<option value="">Select...</option>';
       const years = new Set([...(META.EOC.years || []), ...(META.EOG.years || [])]);
-      // Most recent first — that's what someone opening the dashboard wants to scan first.
+      // Most recent first, matching what someone opening the dashboard scans first.
       Array.from(years).sort().reverse().forEach(yr => {
         const opt = document.createElement('option');
         opt.value = yr;
@@ -1091,16 +1115,16 @@
 
     function updateSelectionSummary() {
       const summary = document.getElementById('selectionSummary');
-      const year = document.getElementById('yearSelect').value || '—';
-      const districtName = SELECTED_DISTRICT ? SELECTED_DISTRICT.name : '—';
-      const schoolName = SELECTED_SCHOOL ? SELECTED_SCHOOL.name : '—';
-      const testType = document.getElementById('testTypeSelect').value || '—';
-      const contentArea = document.getElementById('contentAreaSelect').value || '—';
+      const year = document.getElementById('yearSelect').value || 'Not selected';
+      const districtName = SELECTED_DISTRICT ? SELECTED_DISTRICT.name : 'Not selected';
+      const schoolName = SELECTED_SCHOOL ? SELECTED_SCHOOL.name : 'Not selected';
+      const testType = document.getElementById('testTypeSelect').value || 'Not selected';
+      const contentArea = document.getElementById('contentAreaSelect').value || 'Not selected';
       const gradeLevelSelect = document.getElementById('gradeLevelSelect');
       const gradeLabel = (gradeLevelSelect.value && gradeLevelSelect.options[gradeLevelSelect.selectedIndex])
         ? gradeLevelSelect.options[gradeLevelSelect.selectedIndex].innerText
-        : '—';
-      const subgroup = document.getElementById('subgroupSelect').value || '—';
+        : 'Not selected';
+      const subgroup = document.getElementById('subgroupSelect').value || 'Not selected';
 
       summary.innerHTML = `
         <span>Showing:</span> ${year} → ${districtName} →
@@ -1142,8 +1166,8 @@
       const subgroup = document.getElementById('subgroupSelect').value;
 
       // Every one of the 7 selectors must have a real (non-blank) value
-      // before we attempt a lookup — a partial selection shows a neutral
-      // prompt, never a fetch that's guaranteed to miss.
+      // before we attempt a lookup; a partial selection shows a neutral
+      // prompt, never a fetch that is guaranteed to miss.
       if (!SELECTED_DISTRICT || !SELECTED_SCHOOL || !year || !testType || !contentArea || !grade || !subgroup) {
         renderPrompt();
         return;
@@ -1151,14 +1175,14 @@
 
       const fetchToken = ++LATEST_FETCH_TOKEN;
 
-      document.getElementById('resultsArea').innerHTML = '<div class="no-data-card">Loading…</div>';
+      document.getElementById('resultsArea').innerHTML = '<div class="no-data-card">Loading...</div>';
 
       const { chunk } = await ensureChunkLoaded(SELECTED_DISTRICT.code, testType, year);
 
       if (fetchToken !== LATEST_FETCH_TOKEN) return; // superseded by a newer selection
 
       if (!chunk) {
-        renderNoData(`GOSA has no ${testType} data file for ${SELECTED_DISTRICT.name} in ${year}. This district/year/test-type combination may not exist.`);
+        renderNoData(`State data files contain no ${testType} record for ${SELECTED_DISTRICT.name} in ${year}. This district/year/test-type combination may not exist.`);
         return;
       }
 
@@ -1170,8 +1194,8 @@
       const stateRecord = chunk[keyFor('STATE')] || null;
 
       // Gate on the SCHOOL record specifically, not "does anything exist
-      // anywhere" — the school is what this page is about. District/state
-      // having data (which they almost always do) doesn't mean the school
+      // anywhere", because the school is what this page is about. District/state
+      // having data (which they almost always do) does not mean the school
       // did anything for this exact selection, and showing a comparison
       // table with a blank school column reads as broken, not informative.
       if (!schoolRecord) {
@@ -1179,38 +1203,48 @@
         if (districtRecord && districtRecord.n != null) hints.push(`${SELECTED_DISTRICT.name} reports ${districtRecord.n.toLocaleString()} students tested`);
         if (stateRecord && stateRecord.n != null) hints.push(`Georgia statewide reports ${stateRecord.n.toLocaleString()}`);
         const hint = hints.length
-          ? ` This combination does exist elsewhere — ${hints.join(', and ')} for it — so it's specifically ${SELECTED_SCHOOL.name} that has nothing on record here, not a data error.`
+          ? ` This combination does exist elsewhere (${hints.join(', and ')}), so ${SELECTED_SCHOOL.name} specifically has nothing on record here rather than a data error.`
           : '';
-        renderNoData(`${SELECTED_SCHOOL.name} has no reported ${testType} results for this exact combination in ${year}. It may not have offered this course/grade, or this subgroup wasn't tested here.${hint} Try "All Students", a different content area/grade, or a different school.`);
+        renderNoData(`${SELECTED_SCHOOL.name} has no reported ${testType} results for this exact combination in ${year}. It may not have offered this course/grade, or this subgroup was not tested here.${hint} Try "All Students", a different content area/grade, or a different school.`);
         return;
       }
 
-      renderStats({ school: schoolRecord, district: districtRecord, state: stateRecord });
+      renderStats({ school: schoolRecord, district: districtRecord, state: stateRecord, year, contentArea });
     }
 
     // A "cell" is one entity's (school/district/state) figures for one row
     // (one achievement level, or the Met/Not-Met pair). Missing data and
-    // suppressed data are rendered differently on purpose — "—" means no row
-    // exists at all, "too few to report" means GOSA has a row but masked it.
+    // suppressed data are rendered differently on purpose: "N/A" means no row
+    // exists at all, "too few to report" means the state masked a small-n cell.
     function emptyCell() {
-      return '<div class="compare-cell"><span class="cell-empty">—</span></div>';
+      return '<div class="compare-cell"><span class="cell-empty">N/A</span></div>';
     }
 
     function levelCell(record, lvl) {
       if (!record) return emptyCell();
       const count = record[lvl.key];
       const pct = record[lvl.pctKey];
-      const pctDisplay = (pct === null || pct === undefined) ? '—' : `${pct}%`;
-      const countDisplay = (count === null || count === undefined)
-        ? `<span class="suppressed-note">too few to report</span>`
-        : `${count.toLocaleString()} students`;
+      const pctDisplay = (pct === null || pct === undefined) ? 'Suppressed' : `${pct}%`;
+      let countDisplay;
+      if (count !== null && count !== undefined) {
+        countDisplay = `${count.toLocaleString()} students`;
+      } else if (record.noCounts && pct !== null && pct !== undefined && record.n !== null && record.n !== undefined) {
+        countDisplay = `~${Math.round((pct / 100) * record.n).toLocaleString()} students`;
+      } else {
+        countDisplay = `<span class="suppressed-note">too few to report</span>`;
+      }
       return `<div class="compare-cell"><div class="cell-pct">${pctDisplay}</div><div class="cell-count">${countDisplay}</div></div>`;
     }
 
     function pairCell(record, aKey, bKey, aPctKey, bPctKey) {
       if (!record) return emptyCell();
       const aP = record[aPctKey], bP = record[bPctKey];
-      if (aP === null || aP === undefined || bP === null || bP === undefined) return emptyCell();
+      if (aP === null || aP === undefined || bP === null || bP === undefined) {
+        if (record.noCounts && record.n !== null && record.n !== undefined) {
+          return `<div class="compare-cell"><div class="cell-pct">Suppressed</div><div class="cell-count"><span class="suppressed-note">too few to report</span></div></div>`;
+        }
+        return emptyCell();
+      }
       const pct = round1(aP + bP);
       const n = record.n;
       const a = record[aKey], b = record[bKey];
@@ -1220,7 +1254,7 @@
       } else if (a !== null && a !== undefined && b !== null && b !== undefined) {
         countDisplay = `${(a + b).toLocaleString()} students`;
       } else {
-        countDisplay = `≈ ${Math.round((pct / 100) * n).toLocaleString()} students`;
+        countDisplay = `~${Math.round((pct / 100) * n).toLocaleString()} students`;
       }
       return `<div class="compare-cell"><div class="cell-pct">${pct}%</div><div class="cell-count">${countDisplay}</div></div>`;
     }
@@ -1234,9 +1268,22 @@
       return `<div class="compare-cell"><div class="cell-pct">${display}</div></div>`;
     }
 
-    function renderStats({ school, district, state }) {
+    function comparabilityNoteHTML(year, contentArea) {
+      const notesByYear = (META && META.comparabilityNotes && META.comparabilityNotes[year]) || null;
+      const note = notesByYear && notesByYear[contentArea];
+      if (!note) return '';
+      return `
+        <div class="comparability-note" role="note">
+          <strong>GaDOE Standards &amp; Baseline Notice (${year})</strong>
+          ${note}
+        </div>
+      `;
+    }
+
+    function renderStats({ school, district, state, year, contentArea }) {
       const schoolName = SELECTED_SCHOOL.name;
       const districtName = SELECTED_DISTRICT.name;
+      const sourceLabel = year === '2025-26' ? 'GaDOE Georgia Insights (student counts marked ~ are derived from published % x tested total; percentages masked below n=15)' : 'GOEWS Downloadable Data Repository';
 
       const header = `
         <div></div>
@@ -1276,9 +1323,10 @@
 
       document.getElementById('resultsArea').innerHTML = `
         <div class="stats-grid">
+          ${comparabilityNoteHTML(year, contentArea)}
           <div class="stat-box">
             <h3>Achievement Level Breakdown</h3>
-            <div class="stat-box-sub">${schoolName} vs. ${districtName} vs. Georgia — same content area, grade, and subgroup</div>
+            <div class="stat-box-sub">${schoolName} vs. ${districtName} vs. Georgia: same content area, grade, and subgroup · Source: ${sourceLabel}</div>
             <div class="compare-table">${header}${testedRow}${levelRows}</div>
           </div>
           ${levelsLegendHTML()}
@@ -1293,7 +1341,7 @@
     }
 
     // Each legend sits directly under the section it explains, rather than
-    // one combined glossary at the bottom of the page — so "what does this
+    // one combined glossary at the bottom of the page, so "what does this
     // number mean" never requires scrolling away from the number itself.
     function levelsLegendHTML() {
       return `
@@ -1323,14 +1371,14 @@
               <div class="level-dot" style="background:#059669"></div>
               <div>
                 <strong>Met Expectations</strong>
-                <p>Combines Level 3 + Level 4 — the share of students who demonstrated at least proficient understanding.</p>
+                <p>Combines Level 3 + Level 4: the share of students who demonstrated at least proficient understanding.</p>
               </div>
             </div>
             <div class="legend-item-def">
               <div class="level-dot" style="background:#DC2626"></div>
               <div>
                 <strong>Did Not Meet Expectations</strong>
-                <p>Combines Level 1 + Level 2 — the share of students who have not yet reached proficiency.</p>
+                <p>Combines Level 1 + Level 2: the share of students who have not yet reached proficiency.</p>
               </div>
             </div>
           </div>

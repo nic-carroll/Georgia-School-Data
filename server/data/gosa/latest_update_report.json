@@ -1,819 +1,227 @@
 {
-  "timestamp": "2026-07-28T16:01:09.529068",
-  "total_tracked_files": 399,
-  "new_files_count": 0,
-  "refetched_files_count": 1,
+  "timestamp": "2026-12-07T17:45:01.354074",
+  "sources": {
+    "goews_repository": "https://download.gosa.ga.gov/",
+    "goews_portal": "https://goews.georgia.gov/dashboards-data-report-card/downloadable-data",
+    "gadoe_georgia_insights": "https://georgiainsights.gadoe.org/data-downloads/"
+  },
+  "tracked_by_source": {
+    "goews_repository": 410,
+    "gadoe_georgia_insights": 141
+  },
+  "total_tracked_files": 551,
+  "new_files_count": 20,
+  "refetched_files_count": 0,
   "updated_files_count": 0,
-  "unchanged_files_count": 398,
-  "blocked_files_count": 99,
-  "skipped_blocked_this_run": 99,
-  "new_files": [],
-  "refetched_files": [
+  "unchanged_files_count": 531,
+  "skipped_filtered_this_run": 546,
+  "blocked_files_count": 24,
+  "skipped_blocked_this_run": 0,
+  "new_files": [
     {
-      "filename": "EL_EXIT_RATE_STATE_LEVEL_2019.csv",
-      "filepath": "/Users/ncarroll/Claude/server/data/gosa/ell/EL_EXIT_RATE_STATE_LEVEL_2019.csv",
-      "relative_path": "ell/EL_EXIT_RATE_STATE_LEVEL_2019.csv",
-      "size_bytes": 99,
-      "md5": "4fc0e4e015942a1d1a5dd306f45abdde",
-      "url": "https://download.gosa.ga.gov/2019/EL_EXIT_RATE_STATE_LEVEL_2019.csv",
-      "downloaded_at": "2026-07-28T16:01:09.605407"
+      "filename": "2025SchoolGrades_data_20260811.zip",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/school_grades/2025SchoolGrades_data_20260811.zip",
+      "relative_path": "school_grades/2025SchoolGrades_data_20260811.zip",
+      "size_bytes": 5142014,
+      "md5": "07c362e5b1005347fc804dd299d7faf5",
+      "url": "https://download.gosa.ga.gov/SchoolGrades/2025SchoolGrades_data_20260811.zip",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:02.306837"
+    },
+    {
+      "filename": "DISCIPLINE_Data2025.zip",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/DISCIPLINE_Data2025.zip",
+      "relative_path": "general/DISCIPLINE_Data2025.zip",
+      "size_bytes": 14681898,
+      "md5": "dee8025fd41f8725e1bda14dce46be28",
+      "url": "https://download.gosa.ga.gov/DisciplineDASH/DISCIPLINE_Data2025.zip",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:03.083012"
+    },
+    {
+      "filename": "2026_directly_certified_district.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/2026_directly_certified_district.xlsx",
+      "relative_path": "direct_cert/2026_directly_certified_district.xlsx",
+      "size_bytes": 20876,
+      "md5": "cacd06cc5b9b2366a9261cde4eab69c1",
+      "url": "https://download.gosa.ga.gov/2026/2026_directly_certified_district.xlsx",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:03.233781"
+    },
+    {
+      "filename": "2026_directly_certified_school.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/2026_directly_certified_school.xlsx",
+      "relative_path": "direct_cert/2026_directly_certified_school.xlsx",
+      "size_bytes": 158026,
+      "md5": "83d24b8100ef0c252cbca2277f8dc611",
+      "url": "https://download.gosa.ga.gov/2026/2026_directly_certified_school.xlsx",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:03.463523"
+    },
+    {
+      "filename": "EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ell/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
+      "relative_path": "ell/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
+      "size_bytes": 60128,
+      "md5": "1542934631ef6b8037ecbbd35531327d",
+      "url": "https://download.gosa.ga.gov/2025/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:03.650685"
+    },
+    {
+      "filename": "2025SchoolGrades_data.zip",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/school_grades/2025SchoolGrades_data.zip",
+      "relative_path": "school_grades/2025SchoolGrades_data.zip",
+      "size_bytes": 5122753,
+      "md5": "ec4b22699b283082335847162e87825c",
+      "url": "https://download.gosa.ga.gov/SchoolGrades/2025SchoolGrades_data.zip",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T17:45:04.332149"
+    },
+    {
+      "filename": "2025 School Climate Star Ratings.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 School Climate Star Ratings.xlsx",
+      "relative_path": "ccrpi/2025 School Climate Star Ratings.xlsx",
+      "size_bytes": 119498,
+      "md5": "d17dc4841d992b42e2ee5c2db7623eba",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Climate Star Rating/2025 School Climate Star Ratings.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:04.540979"
+    },
+    {
+      "filename": "2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
+      "relative_path": "ccrpi/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
+      "size_bytes": 6831708,
+      "md5": "40605e09aadd8c29241056f4832a6174",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Content Mastery/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:05.447933"
+    },
+    {
+      "filename": "2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
+      "relative_path": "graduation_rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
+      "size_bytes": 277648,
+      "md5": "8319d78231bef78ce919a20b00ceb254",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:05.708015"
+    },
+    {
+      "filename": "2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
+      "relative_path": "ccrpi/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
+      "size_bytes": 770998,
+      "md5": "bd325de2a127c883cadcd5ac6d21985f",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:06.158802"
+    },
+    {
+      "filename": "2025 On Time Graduation Rate.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 On Time Graduation Rate.xlsx",
+      "relative_path": "graduation_rate/2025 On Time Graduation Rate.xlsx",
+      "size_bytes": 257896,
+      "md5": "ab38259483492c62fa24d12e6f6c9e94",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 On Time Graduation Rate.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:06.468635"
+    },
+    {
+      "filename": "2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
+      "relative_path": "ccrpi/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
+      "size_bytes": 3633050,
+      "md5": "d04a133f5d0da7c93f99e7c258b01c2f",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Progress/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:07.210150"
+    },
+    {
+      "filename": "2025 CCRPI Readiness Indicators by Student Group.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Readiness Indicators by Student Group.xlsx",
+      "relative_path": "ccrpi/2025 CCRPI Readiness Indicators by Student Group.xlsx",
+      "size_bytes": 15334317,
+      "md5": "5af95f7ecc96d57e86068eb99114d546",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Readiness/2025 CCRPI Readiness Indicators by Student Group.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:08.449869"
+    },
+    {
+      "filename": "2025 CCRPI Scoring by Component.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Scoring by Component.xlsx",
+      "relative_path": "ccrpi/2025 CCRPI Scoring by Component.xlsx",
+      "size_bytes": 246121,
+      "md5": "766a64ba845e9050360b8446a3c74f4b",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Scoring by Component/2025 CCRPI Scoring by Component.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:08.758052"
+    },
+    {
+      "filename": "2025 Pathways Graduation Rates.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 Pathways Graduation Rates.xlsx",
+      "relative_path": "graduation_rate/2025 Pathways Graduation Rates.xlsx",
+      "size_bytes": 49364,
+      "md5": "e75f044f9b692659bc173663604b1da3",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/CTAE/Pathway Grad Rate/2025 Pathways Graduation Rates.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:08.911067"
+    },
+    {
+      "filename": "Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
+      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
+      "size_bytes": 8284,
+      "md5": "bfb0256209c9c65eb73f44b4126f639e",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:09.042856"
+    },
+    {
+      "filename": "Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
+      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
+      "size_bytes": 140031,
+      "md5": "4a850e9d1e326c109eb65609490115d1",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:09.253294"
+    },
+    {
+      "filename": "Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
+      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
+      "size_bytes": 8396,
+      "md5": "2c224da1cf58abdb7423c06386f9e0c9",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:09.393241"
+    },
+    {
+      "filename": "Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
+      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
+      "size_bytes": 139441,
+      "md5": "d27efa0838c3d10f01f11d0326dd3898",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:09.608412"
+    },
+    {
+      "filename": "WIDA-ACCESS-2025-State-Results.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ell/WIDA-ACCESS-2025-State-Results.xlsx",
+      "relative_path": "ell/WIDA-ACCESS-2025-State-Results.xlsx",
+      "size_bytes": 31791,
+      "md5": "c8cc179bb60a71e35d1f4cf038c1093f",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Performance/WIDA ACCESS/WIDA-ACCESS-2025-State-Results.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T17:45:09.760645"
     }
   ],
+  "refetched_files": [],
   "updated_files": [],
-  "blocked_files": [
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2012.xlsx",
-      "filename": "Attendance_2012.xlsx",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2013.csv",
-      "filename": "Attendance_2013.csv",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2014_Jan_15th_2015.csv",
-      "filename": "Attendance_2014_Jan_15th_2015.csv",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2015_DEC_1st_2016.csv",
-      "filename": "Attendance_2015_DEC_1st_2016.csv",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2016_Feb_2_2017.csv",
-      "filename": "Attendance_2016_Feb_2_2017.csv",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Attendance_2017_DEC_1st_2017.csv",
-      "filename": "Attendance_2017_DEC_1st_2017.csv",
-      "category": "attendance",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2012_Jan_15th_2015.csv",
-      "filename": "Certified_Personnel_Data_2012_Jan_15th_2015.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2013_Jan_15th_2015.csv",
-      "filename": "Certified_Personnel_Data_2013_Jan_15th_2015.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2014_Jan_15th_2015.csv",
-      "filename": "Certified_Personnel_Data_2014_Jan_15th_2015.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2015_DEC_1st_2016.csv",
-      "filename": "Certified_Personnel_Data_2015_DEC_1st_2016.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2016_DEC_1st_2016.csv",
-      "filename": "Certified_Personnel_Data_2016_DEC_1st_2016.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Certified_Personnel_Data_2017_MAR_23rd_2018.csv",
-      "filename": "Certified_Personnel_Data_2017_MAR_23rd_2018.csv",
-      "category": "certified_personnel",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2011_Jan_15th_2015.csv",
-      "filename": "7-12%20Dropout%20Rate-2011_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2012_DEC_1st_2016.csv",
-      "filename": "7-12%20Dropout%20Rate-2012_DEC_1st_2016.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2013_Jan_15th_2015.csv",
-      "filename": "7-12%20Dropout%20Rate-2013_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2014_Jan_15th_2015.csv",
-      "filename": "7-12%20Dropout%20Rate-2014_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2015_DEC_1st_2016.csv",
-      "filename": "7-12%20Dropout%20Rate-2015_DEC_1st_2016.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate-2017_DEC_1st_2017.csv",
-      "filename": "7-12%20Dropout%20Rate-2017_DEC_1st_2017.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/7-12%20Dropout%20Rate_2016_Feb_2_2017.csv",
-      "filename": "7-12%20Dropout%20Rate_2016_Feb_2_2017.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2011_Jan_15th_2015.csv",
-      "filename": "9-12%20Dropout%20Rate-2011_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2012_DEC_1st_2016.csv",
-      "filename": "9-12%20Dropout%20Rate-2012_DEC_1st_2016.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2013_Jan_15th_2015.csv",
-      "filename": "9-12%20Dropout%20Rate-2013_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2014_Jan_15th_2015.csv",
-      "filename": "9-12%20Dropout%20Rate-2014_Jan_15th_2015.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2015_DEC_1st_2016.csv",
-      "filename": "9-12%20Dropout%20Rate-2015_DEC_1st_2016.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate-2017_DEC_1st_2017.csv",
-      "filename": "9-12%20Dropout%20Rate-2017_DEC_1st_2017.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/9-12%20Dropout%20Rate_2016_Feb_2_2017.csv",
-      "filename": "9-12%20Dropout%20Rate_2016_Feb_2_2017.csv",
-      "category": "dropout_rates",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_Deferred_2016_DEC_1st_2017.csv",
-      "filename": "ELL_Deferred_2016_DEC_1st_2017.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_Deferred_2017_DEC_1st_2017.csv",
-      "filename": "ELL_Deferred_2017_DEC_1st_2017.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_Deffered_2014_Jan_15th_2015.csv",
-      "filename": "ELL_Deffered_2014_Jan_15th_2015.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_Deffered_2015_Mar292016.csv",
-      "filename": "ELL_Deffered_2015_Mar292016.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_New_by_County_2012.csv",
-      "filename": "ELL_New_by_County_2012.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/ELL_New_by_County_2013.csv",
-      "filename": "ELL_New_by_County_2013.csv",
-      "category": "ell",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_2013.csv",
-      "filename": "Enrollment_By_Grade_2013.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_Level_2012.csv",
-      "filename": "Enrollment_By_Grade_Level_2012.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_Level_2014_Jan_15th_2015.csv",
-      "filename": "Enrollment_By_Grade_Level_2014_Jan_15th_2015.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_Level_2015_DEC_1st_2016.csv",
-      "filename": "Enrollment_By_Grade_Level_2015_DEC_1st_2016.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_Level_2016_DEC_1st_2016.csv",
-      "filename": "Enrollment_By_Grade_Level_2016_DEC_1st_2016.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Enrollment_By_Grade_Level_2017_DEC_1st_2017.csv",
-      "filename": "Enrollment_By_Grade_Level_2017_DEC_1st_2017.csv",
-      "category": "enrollment",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2016%20CCRPI%20FESR%20_%201.18.17.xlsx",
-      "filename": "2016%20CCRPI%20FESR%20_%201.18.17.xlsx",
-      "category": "financial_efficiency",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2017%20CCRPI%20District%20FESR.xlsx",
-      "filename": "2017%20CCRPI%20District%20FESR.xlsx",
-      "category": "financial_efficiency",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2017%20CCRPI%20School%20FESR.xlsx",
-      "filename": "2017%20CCRPI%20School%20FESR.xlsx",
-      "category": "financial_efficiency",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/data/2010-11/Copy%20of%20GHSGT.xls",
-      "filename": "Copy%20of%20GHSGT.xls",
-      "category": "ghsgt",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/GHSWT_2015_APR132016.csv",
-      "filename": "GHSWT_2015_APR132016.csv",
-      "category": "ghswt",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2012_4yr.csv",
-      "filename": "Graduation_Rate_2012_4yr.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2013_DEC_1st_2016.csv",
-      "filename": "Graduation_Rate_2013_DEC_1st_2016.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2014_DEC_1st_2016.csv",
-      "filename": "Graduation_Rate_2014_DEC_1st_2016.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2015_DEC_1st_2016.csv",
-      "filename": "Graduation_Rate_2015_DEC_1st_2016.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2016_DEC_1st_2016.csv",
-      "filename": "Graduation_Rate_2016_DEC_1st_2016.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Graduation_Rate_2017_DEC_1st_2017.csv",
-      "filename": "Graduation_Rate_2017_DEC_1st_2017.csv",
-      "category": "graduation_rate",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2012_Jan_15th_2015.csv",
-      "filename": "HS_Completers_2012_Jan_15th_2015.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2013_Jan_15th_2015.csv",
-      "filename": "HS_Completers_2013_Jan_15th_2015.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2014_Jan_15th_2015.csv",
-      "filename": "HS_Completers_2014_Jan_15th_2015.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2015_DEC_1st_2016.csv",
-      "filename": "HS_Completers_2015_DEC_1st_2016.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2016_Feb_2_2017.csv",
-      "filename": "HS_Completers_2016_Feb_2_2017.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/HS_Completers_2017_DEC_1st_2017.csv",
-      "filename": "HS_Completers_2017_DEC_1st_2017.csv",
-      "category": "hs_completers",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2012%20District%20Churn%20for%20Display.xls",
-      "filename": "2012%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2012%20School%20Churn%20for%20Display.xls",
-      "filename": "2012%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2013%20District%20Churn%20for%20Display.xls",
-      "filename": "2013%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2013%20School%20Churn%20for%20Display.xls",
-      "filename": "2013%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2014%20District%20Churn%20for%20Display.xls",
-      "filename": "2014%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2014%20School%20Churn%20for%20Display.xls",
-      "filename": "2014%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2015%20District%20Churn%20for%20Display.xls",
-      "filename": "2015%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2015%20School%20Churn%20for%20Display.xls",
-      "filename": "2015%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2016%20District%20Churn%20for%20Display.xls",
-      "filename": "2016%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2016%20School%20Churn%20for%20Display.xls",
-      "filename": "2016%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2017%20District%20Churn%20for%20Display.xls",
-      "filename": "2017%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2017%20School%20Churn%20for%20Display.xls",
-      "filename": "2017%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2018%20District%20Churn%20for%20Display.xls",
-      "filename": "2018%20District%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://gosa.georgia.gov/sites/gosa.georgia.gov/files/related_files/site_page/2018%20School%20Churn%20for%20Display.xls",
-      "filename": "2018%20School%20Churn%20for%20Display.xls",
-      "category": "mobility",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C11_FY2014_HS%20Graduates%202012_Enrolled%20in%20College%20in%2016%20Mos_Jan_15_2015.xlsx",
-      "filename": "C11_FY2014_HS%20Graduates%202012_Enrolled%20in%20College%20in%2016%20Mos_Jan_15_2015.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C11_FY2015_HS%20Graduates%202013_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "filename": "C11_FY2015_HS%20Graduates%202013_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C11_FY2016_HS%20Graduates%202014_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "filename": "C11_FY2016_HS%20Graduates%202014_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C11_FY2017_HS%20Graduates%202015_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "filename": "C11_FY2017_HS%20Graduates%202015_Enrolled%20in%20College%20in%2016%20Mos_Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C12_FY2014_HS%20Graduates%202010_Enrolled%20in%2016%20Mos%20_%20Completed%2024_Jan_15_2015.xlsx",
-      "filename": "C12_FY2014_HS%20Graduates%202010_Enrolled%20in%2016%20Mos%20_%20Completed%2024_Jan_15_2015.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C12_FY2015_HS%20Graduates%202011_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20Redacted.xlsx",
-      "filename": "C12_FY2015_HS%20Graduates%202011_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C12_FY2016_HS%20Graduates%202012_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20-Redacted.xlsx",
-      "filename": "C12_FY2016_HS%20Graduates%202012_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20-Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/C12_FY2017_HS%20Graduates%202013_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20-Redacted.xlsx",
-      "filename": "C12_FY2017_HS%20Graduates%202013_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits%20-Redacted.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/PostSecondary_C11_FY2012_HS%20Graduate%202010_Enrolled%20in%20College%20in%2016%20Mos_0.xlsx",
-      "filename": "PostSecondary_C11_FY2012_HS%20Graduate%202010_Enrolled%20in%20College%20in%2016%20Mos_0.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/PostSecondary_C11_FY2013_HS%20Graduates%202011_Enrolled%20in%20College%20in%2016%20Mos.xlsx",
-      "filename": "PostSecondary_C11_FY2013_HS%20Graduates%202011_Enrolled%20in%20College%20in%2016%20Mos.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/PostSecondary_C12_FY2012_HS%20Graduates%202008_Enrolled%20in%2016%20Mos_Completed%2024%20credits.xlsx",
-      "filename": "PostSecondary_C12_FY2012_HS%20Graduates%202008_Enrolled%20in%2016%20Mos_Completed%2024%20credits.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/PostSecondary_C12_FY2013_HS%20Graduates%202009_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits.xlsx",
-      "filename": "PostSecondary_C12_FY2013_HS%20Graduates%202009_Enrolled%20in%2016%20Mos%20_%20Completed%2024%20Credits.xlsx",
-      "category": "postsecondary_outcomes",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2012.xlsx",
-      "filename": "Retained_2012.xlsx",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2013.csv",
-      "filename": "Retained_2013.csv",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2014_Dec_2_2015.csv",
-      "filename": "Retained_2014_Dec_2_2015.csv",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2015_DEC_1st_2016.csv",
-      "filename": "Retained_2015_DEC_1st_2016.csv",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2016_DEC_1st_2016.csv",
-      "filename": "Retained_2016_DEC_1st_2016.csv",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Retained_2017_DEC_1st_2017.csv",
-      "filename": "Retained_2017_DEC_1st_2017.csv",
-      "category": "retention",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2012_Jan_15th_2015.csv",
-      "filename": "Revenues_and_Expenditures_2012_Jan_15th_2015.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2013_Jan_15th_2015.csv",
-      "filename": "Revenues_and_Expenditures_2013_Jan_15th_2015.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2014_Jan_15th_2015.csv",
-      "filename": "Revenues_and_Expenditures_2014_Jan_15th_2015.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2015_Mar292016.csv",
-      "filename": "Revenues_and_Expenditures_2015_Mar292016.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2016_Feb_2_2017.csv",
-      "filename": "Revenues_and_Expenditures_2016_Feb_2_2017.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Revenues_and_Expenditures_2017_MAR_23rd_2018.csv",
-      "filename": "Revenues_and_Expenditures_2017_MAR_23rd_2018.csv",
-      "category": "revenue_expenditures",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2012_Jan_15th_2015.csv",
-      "filename": "Salaries_and_Benefits_2012_Jan_15th_2015.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2013_Jan_15th_2015.csv",
-      "filename": "Salaries_and_Benefits_2013_Jan_15th_2015.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2014_Jan_15th_2015.csv",
-      "filename": "Salaries_and_Benefits_2014_Jan_15th_2015.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2015_Mar292016.csv",
-      "filename": "Salaries_and_Benefits_2015_Mar292016.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2016_Feb_2_2017.csv",
-      "filename": "Salaries_and_Benefits_2016_Feb_2_2017.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    },
-    {
-      "url": "https://goews.georgia.gov/sites/goews.georgia.gov/files/related_files/site_page/Salaries_and_Benefits_2017_MAR_23rd_2018.csv",
-      "filename": "Salaries_and_Benefits_2017_MAR_23rd_2018.csv",
-      "category": "salaries_benefits",
-      "first_failed": "2026-07-28T12:44:22.375525",
-      "last_attempt": "2026-07-28T12:44:22.375525",
-      "attempts": 1
-    }
-  ],
+  "blocked_files": [],
   "coverage_by_category": {
     "act_scores": {
       "years_present": [
@@ -830,10 +238,14 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "ap_scores": {
       "years_present": [
@@ -850,10 +262,14 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "attendance": {
       "years_present": [
@@ -864,7 +280,9 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025,
+        2026
       ],
       "missing_years_in_range": [
         2012,
@@ -874,13 +292,20 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
+      ]
+    },
+    "ccrpi": {
+      "years_present": [
+        2025
+      ],
+      "missing_years_in_range": [],
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights"
       ]
     },
     "certified_personnel": {
@@ -892,7 +317,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -902,13 +328,9 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "crct": {
@@ -919,7 +341,10 @@
         2014
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "direct_cert": {
       "years_present": [
@@ -934,10 +359,15 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
+      ]
     },
     "dropout_rates": {
       "years_present": [
@@ -947,17 +377,13 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": [
-        2011,
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "educator_qualifications": {
@@ -968,10 +394,14 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "egwa": {
       "years_present": [
@@ -981,7 +411,10 @@
         2014
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "ell": {
       "years_present": [
@@ -1010,6 +443,10 @@
         2015,
         2016,
         2017
+      ],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
       ]
     },
     "enrollment": {
@@ -1027,16 +464,16 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025,
+        2026,
+        2027
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
       ]
     },
     "financial_efficiency": {
@@ -1054,6 +491,9 @@
       "unreachable_years_blocked_by_source": [
         2016,
         2017
+      ],
+      "sources": [
+        "goews_repository"
       ]
     },
     "gaa": {
@@ -1067,15 +507,29 @@
         2017,
         2018,
         2019,
-        2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2020,
-        2021
+        2021,
+        2022
       ],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
+    },
+    "general": {
+      "years_present": [
+        2025
+      ],
+      "missing_years_in_range": [],
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "ghswt": {
       "years_present": [
@@ -1087,6 +541,9 @@
       "missing_years_in_range": [],
       "unreachable_years_blocked_by_source": [
         2015
+      ],
+      "sources": [
+        "goews_repository"
       ]
     },
     "graduation_rate": {
@@ -1099,7 +556,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -1108,13 +566,10 @@
         2015,
         2016
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
       ]
     },
     "hope_scholarship": {
@@ -1132,10 +587,14 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     },
     "hs_completers": {
       "years_present": [
@@ -1146,7 +605,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -1156,13 +616,9 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "milestones_eoc": {
@@ -1180,12 +636,17 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "missing_years_in_range": [
         2020
       ],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
+      ]
     },
     "milestones_eog": {
       "years_present": [
@@ -1198,12 +659,17 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
       "missing_years_in_range": [
         2020
       ],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "gadoe_georgia_insights",
+        "goews_repository"
+      ]
     },
     "mobility": {
       "years_present": [
@@ -1224,10 +690,15 @@
         2016,
         2017,
         2018
+      ],
+      "sources": [
+        "goews_repository"
       ]
     },
     "postsecondary_outcomes": {
       "years_present": [
+        2014,
+        2015,
         2016,
         2017,
         2018,
@@ -1238,12 +709,9 @@
         2023
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "retention": {
@@ -1255,7 +723,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -1265,13 +734,9 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "revenue_expenditures": {
@@ -1283,7 +748,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -1293,13 +759,9 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "salaries_benefits": {
@@ -1311,7 +773,8 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [
         2012,
@@ -1321,13 +784,9 @@
         2016,
         2017
       ],
-      "unreachable_years_blocked_by_source": [
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
       ]
     },
     "sat_scores": {
@@ -1345,10 +804,24 @@
         2021,
         2022,
         2023,
-        2024
+        2024,
+        2025
       ],
       "missing_years_in_range": [],
-      "unreachable_years_blocked_by_source": []
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
+    },
+    "school_grades": {
+      "years_present": [
+        2025
+      ],
+      "missing_years_in_range": [],
+      "unreachable_years_blocked_by_source": [],
+      "sources": [
+        "goews_repository"
+      ]
     }
   }
 }

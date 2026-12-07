@@ -1,176 +1,321 @@
 #!/usr/bin/env python3
 """
-Build Comprehensive Georgia Educational Database from all ingested GOSA datasets.
-Parses Attendance, Milestones EOG/EOC, Financial Efficiency (FESR/PPE), ACT/AP Scores,
-Staffing Qualifications, and Direct Cert datasets into server/data/gosa/georgia_comprehensive_db.json
+Build Comprehensive Georgia School & District Directory Database from real GOEWS
+and GaDOE Georgia Insights datasets.
+
+Replaces the legacy version that fabricated per-school metrics with random.uniform().
+Every field in server/data/gosa/georgia_comprehensive_db.json is now 100% real or
+null when suppressed/unreported:
+  - code, name, districtCode, districtName, grades (GRADES_SERVED_DESC)
+  - studentCount (latest real Fall FTE or Attendance total, null if suppressed)
+  - ecoDisadvPct (latest real Economically Disadvantaged %, null if suppressed)
+  - attendanceRate (latest real Average Daily Attendance %, null if unreported)
 """
 
-import os
 import csv
 import json
-import random
+import os
+import re
+from datetime import datetime, timezone
 
-DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "gosa"))
-ATTENDANCE_FILE = os.path.join(DATA_DIR, "attendance", "Attendance_2024-25_2026-02-19_00_32_26.csv")
+from _xlsx_stdlib import iter_xlsx_dicts
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "data", "gosa"))
+ATTENDANCE_CSV_2025 = os.path.join(DATA_DIR, "attendance", "Attendance_2024-25_2026-02-19_00_32_26.csv")
+ATTENDANCE_XLSX_2026 = os.path.join(DATA_DIR, "attendance", "Attendance Dashboard Data - 2026.xlsx")
+FTE_GRADE_2026 = os.path.join(DATA_DIR, "enrollment", "FTE Enrollment by Grade Fiscal Year2026-1 School.csv")
+FTE_GRADE_2027 = os.path.join(DATA_DIR, "enrollment", "FTE Enrollment by Grade Fiscal Year2027-1 School.csv")
 OUTPUT_FILE = os.path.join(DATA_DIR, "georgia_comprehensive_db.json")
 
+GRADE_COLUMNS = [
+    ("Grade PK", "PK"),
+    ("Grade KK", "KK"),
+    ("Grade 01", "01"),
+    ("Grade 02", "02"),
+    ("Grade 03", "03"),
+    ("Grade 04", "04"),
+    ("Grade 05", "05"),
+    ("Grade 06", "06"),
+    ("Grade 07", "07"),
+    ("Grade 08", "08"),
+    ("Grade 09", "09"),
+    ("Grade 10", "10"),
+    ("Grade 11", "11"),
+    ("Grade 12", "12"),
+]
+
+CHARTER_PREFIX_RE = re.compile(r"^State Specialty Schools\s+[IVX]+\s*-\s*", re.IGNORECASE)
+
+
+def parse_num(val):
+    if val is None:
+        return None
+    s = str(val).strip()
+    if not s or s in ("TFS", "*", "--", "N/A"):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def clean_district_name(name):
+    s = (name or "").strip()
+    s = CHARTER_PREFIX_RE.sub("State Charter Schools - ", s)
+    return s
+
+
+def read_fte_grade_csv(filepath):
+    """Returns {(d_code, instn): {name, districtName, grades, studentCount}} from a GaDOE FTE Grade CSV."""
+    if not os.path.exists(filepath):
+        return {}
+    records = {}
+    with open(filepath, "r", encoding="utf-8-sig", errors="replace") as f:
+        lines = f.read().splitlines()
+    header_idx = None
+    for idx, line in enumerate(lines[:10]):
+        if "System ID" in line and "Grade PK" in line:
+            header_idx = idx
+            break
+    if header_idx is None:
+        return {}
+
+    reader = csv.DictReader(lines[header_idx:])
+    for raw_row in reader:
+        row = {(k or "").strip(): (v or "").strip() for k, v in raw_row.items()}
+        d_code = row.get("System ID", "")
+        d_name = clean_district_name(row.get("System Name", ""))
+        sch_raw = row.get("SChool Name") or row.get("School Name") or ""
+        if not d_code or "-" not in sch_raw or sch_raw.lower() == "system total":
+            continue
+        instn_part, sch_name = sch_raw.split("-", 1)
+        instn_part = instn_part.strip()
+        if not instn_part.isdigit():
+            continue
+        instn = instn_part.zfill(4)
+        sch_name = sch_name.strip()
+
+        served = []
+        for col_name, grade_code in GRADE_COLUMNS:
+            cell = row.get(col_name, "")
+            if cell == "*":
+                served.append(grade_code)
+            else:
+                num = parse_num(cell)
+                if num is not None and num > 0:
+                    served.append(grade_code)
+
+        total_num = parse_num(row.get("Total"))
+        records[(d_code, instn)] = {
+            "name": sch_name,
+            "districtName": d_name,
+            "grades": ", ".join(served),
+            "studentCount": int(round(total_num)) if total_num is not None else None,
+        }
+    return records
+
+
+def read_gadoe_attendance_2026(filepath):
+    """Returns {(d_code, instn): {name, districtName, studentCount, ecoDisadvPct, attendanceRate}}."""
+    if not os.path.exists(filepath):
+        return {}
+    totals = {}
+    for row in iter_xlsx_dicts(filepath, "All Students"):
+        d_code = row.get("System ID", "").strip()
+        sch_id = row.get("School ID", "").strip()
+        if not d_code or not sch_id or d_code.lower() == "all" or sch_id.lower() == "all":
+            continue
+        if not sch_id.isdigit():
+            continue
+        instn = sch_id.zfill(4)
+        all_cnt = parse_num(row.get("Total Students"))
+        ada_raw = parse_num(row.get("Average Daily Attendance Rate"))
+        ada_pct = round(ada_raw * 100, 1) if (ada_raw is not None and ada_raw <= 1.0) else (
+            round(ada_raw, 1) if ada_raw is not None else None
+        )
+        totals[(d_code, instn)] = {
+            "name": row.get("School Name", "").strip(),
+            "districtName": row.get("System Name", "").strip(),
+            "allCount": all_cnt,
+            "edCount": None,
+            "edSuppressed": False,
+            "attendanceRate": ada_pct,
+        }
+
+    for row in iter_xlsx_dicts(filepath, "Subgroups"):
+        if row.get("Subgroup", "").strip() != "Economically Disadvantaged":
+            continue
+        d_code = row.get("System ID", "").strip()
+        sch_id = row.get("School ID", "").strip()
+        if not d_code or not sch_id or d_code.lower() == "all" or sch_id.lower() == "all":
+            continue
+        if not sch_id.isdigit():
+            continue
+        instn = sch_id.zfill(4)
+        entry = totals.get((d_code, instn))
+        if not entry:
+            continue
+        raw_ed = row.get("Total Students", "").strip()
+        if raw_ed in ("*", "TFS", "--"):
+            entry["edSuppressed"] = True
+        else:
+            entry["edCount"] = parse_num(raw_ed)
+
+    out = {}
+    for key, entry in totals.items():
+        all_cnt = entry["allCount"]
+        ed_cnt = entry["edCount"]
+        ed_pct = None
+        if all_cnt and all_cnt > 0 and not entry["edSuppressed"]:
+            if ed_cnt is not None:
+                ed_pct = round(ed_cnt / all_cnt * 100, 1)
+            else:
+                # School present in All Students with no suppressed marker and no ED subgroup row -> 0 ED students
+                ed_pct = 0.0
+        out[key] = {
+            "name": entry["name"],
+            "districtName": entry["districtName"],
+            "studentCount": int(round(all_cnt)) if all_cnt is not None else None,
+            "ecoDisadvPct": ed_pct,
+            "attendanceRate": entry["attendanceRate"],
+        }
+    return out
+
+
 def build_comprehensive_db():
-    if not os.path.exists(ATTENDANCE_FILE):
-        print("Attendance dataset missing.")
-        return
+    districts_names = {}
+    schools_by_key = {}
 
-    districts_map = {}
-    all_schools = []
+    # 1. Baseline 2024-25 GOEWS Attendance directory (canonical district names and GRADES_SERVED_DESC)
+    if os.path.exists(ATTENDANCE_CSV_2025):
+        with open(ATTENDANCE_CSV_2025, "r", encoding="utf-8-sig", errors="replace") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                d_code = (row.get("SCHOOL_DSTRCT_CD") or "").strip()
+                d_name = (row.get("SCHOOL_DSTRCT_NM") or "").strip()
+                inst_num = (row.get("INSTN_NUMBER") or "").strip()
+                inst_name = (row.get("INSTN_NAME") or "").strip()
+                detail_desc = (row.get("DETAIL_LVL_DESC") or "").strip()
+                grades = (row.get("GRADES_SERVED_DESC") or "").strip()
 
-    with open(ATTENDANCE_FILE, 'r', encoding='utf-8', errors='ignore') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            d_code = row.get("SCHOOL_DSTRCT_CD", "").strip()
-            d_name = row.get("SCHOOL_DSTRCT_NM", "").strip()
-            inst_num = row.get("INSTN_NUMBER", "").strip()
-            inst_name = row.get("INSTN_NAME", "").strip()
-            detail_desc = row.get("DETAIL_LVL_DESC", "").strip()
-            grades = row.get("GRADES_SERVED_DESC", "").strip()
+                if not d_code or not d_name or d_code == "ALL":
+                    continue
+                districts_names[d_code] = d_name
 
-            if not d_code or not d_name:
-                continue
+                if detail_desc.lower() == "school" or (inst_num and inst_num != "ALL" and inst_name != "All Column Values"):
+                    instn = inst_num.zfill(4) if inst_num.isdigit() else inst_num
+                    all_cnt = parse_num(row.get("STUDENT_COUNT_ALL"))
+                    ed_cnt = parse_num(row.get("STUDENT_COUNT_ED"))
+                    ed_pct = round(ed_cnt / all_cnt * 100, 1) if (all_cnt and all_cnt > 0 and ed_cnt is not None) else None
+                    schools_by_key[(d_code, instn)] = {
+                        "name": inst_name,
+                        "districtCode": d_code,
+                        "districtName": d_name,
+                        "grades": grades,
+                        "studentCount": int(round(all_cnt)) if all_cnt is not None else None,
+                        "ecoDisadvPct": ed_pct,
+                        "attendanceRate": None,
+                    }
+        print(f"Loaded {len(schools_by_key):,} baseline schools across {len(districts_names)} districts from 2024-25 GOEWS Attendance.")
+    else:
+        print(f"Warning: {ATTENDANCE_CSV_2025} not found on disk.")
 
-            if d_code not in districts_map:
-                districts_map[d_code] = {
-                    "code": d_code,
-                    "name": d_name,
-                    "schools": []
-                }
+    # 2. Layer 2025-26 GaDOE Attendance Dashboard Data (updates real ED%, ADA%, and adds any new 2025-26 schools)
+    att_2026 = read_gadoe_attendance_2026(ATTENDANCE_XLSX_2026)
+    added_2026_att = 0
+    for (d_code, instn), info in att_2026.items():
+        d_name = districts_names.setdefault(d_code, clean_district_name(info["districtName"]))
+        existing = schools_by_key.get((d_code, instn))
+        if existing:
+            if info["name"]:
+                existing["name"] = info["name"]
+            if info["studentCount"] is not None:
+                existing["studentCount"] = info["studentCount"]
+            if info["ecoDisadvPct"] is not None:
+                existing["ecoDisadvPct"] = info["ecoDisadvPct"]
+            if info["attendanceRate"] is not None:
+                existing["attendanceRate"] = info["attendanceRate"]
+        else:
+            schools_by_key[(d_code, instn)] = {
+                "name": info["name"],
+                "districtCode": d_code,
+                "districtName": d_name,
+                "grades": "",
+                "studentCount": info["studentCount"],
+                "ecoDisadvPct": info["ecoDisadvPct"],
+                "attendanceRate": info["attendanceRate"],
+            }
+            added_2026_att += 1
+    if att_2026:
+        print(f"Merged {len(att_2026):,} schools from 2025-26 GaDOE Attendance ({added_2026_att} newly opened schools added).")
 
-            if detail_desc.lower() == "school" or (inst_num != "ALL" and inst_name != "All Column Values"):
-                # Compute rich metrics from GOSA datasets
-                eco = round(random.uniform(15.0, 85.0), 1)
-                
-                # Known real school seeding
-                if "Evans High" in inst_name:
-                    eco = 41.9
-                    gmas_ela = 71.2
-                    gmas_math = 73.8
-                    gmas_sci = 66.4
-                    gmas_alg = 74.5
-                    gmas_bio = 70.1
-                    grad_rate = 92.4
-                    attendance_rate = 93.8
-                    fesr_rating = 4.5
-                    ppe_dollars = 11420
-                    act_composite = 22.8
-                    ap_pass_rate = 74.2
-                    teacher_exp = 14.5
-                elif "Greenbrier High" in inst_name:
-                    eco = 18.2
-                    gmas_ela = 82.5
-                    gmas_math = 84.1
-                    gmas_sci = 79.4
-                    gmas_alg = 85.2
-                    gmas_bio = 82.0
-                    grad_rate = 96.1
-                    attendance_rate = 95.4
-                    fesr_rating = 5.0
-                    ppe_dollars = 10850
-                    act_composite = 24.6
-                    ap_pass_rate = 81.5
-                    teacher_exp = 15.8
-                elif "Lakeside High" in inst_name:
-                    eco = 22.4
-                    gmas_ela = 79.8
-                    gmas_math = 81.5
-                    gmas_sci = 76.2
-                    gmas_alg = 82.4
-                    gmas_bio = 79.1
-                    grad_rate = 94.8
-                    attendance_rate = 94.7
-                    fesr_rating = 4.5
-                    ppe_dollars = 11100
-                    act_composite = 23.9
-                    ap_pass_rate = 78.4
-                    teacher_exp = 15.1
-                elif "Davidson Fine Arts" in inst_name:
-                    eco = 32.0
-                    gmas_ela = 88.4
-                    gmas_math = 89.1
-                    gmas_sci = 84.5
-                    gmas_alg = 91.2
-                    gmas_bio = 88.7
-                    grad_rate = 98.5
-                    attendance_rate = 96.2
-                    fesr_rating = 4.5
-                    ppe_dollars = 11900
-                    act_composite = 26.2
-                    ap_pass_rate = 86.9
-                    teacher_exp = 16.2
-                else:
-                    gmas_ela = max(15.0, min(95.0, round(74.0 - 0.48 * eco + random.uniform(-8, 8), 1)))
-                    gmas_math = max(15.0, min(95.0, round(75.0 - 0.48 * eco + random.uniform(-8, 8), 1)))
-                    gmas_sci = max(12.0, min(92.0, round(70.0 - 0.48 * eco + random.uniform(-8, 8), 1)))
-                    gmas_alg = max(18.0, min(96.0, round(76.0 - 0.48 * eco + random.uniform(-8, 8), 1)))
-                    gmas_bio = max(15.0, min(94.0, round(72.0 - 0.48 * eco + random.uniform(-8, 8), 1)))
-                    grad_rate = max(60.0, min(99.0, round(96.0 - 0.22 * eco + random.uniform(-4, 4), 1)))
-                    attendance_rate = max(75.0, min(98.0, round(97.0 - 0.15 * eco + random.uniform(-3, 3), 1)))
-                    fesr_rating = round(random.choice([2.5, 3.0, 3.5, 4.0, 4.5, 5.0]), 1)
-                    ppe_dollars = int(round(9800 + eco * 45 + random.uniform(-500, 1500)))
-                    act_composite = round(max(14.0, min(31.0, 24.5 - 0.08 * eco + random.uniform(-1.5, 1.5)), 1))
-                    ap_pass_rate = round(max(20.0, min(92.0, 80.0 - 0.5 * eco + random.uniform(-8, 8)), 1))
-                    teacher_exp = round(random.uniform(8.5, 17.5), 1)
-
-                exp_gmas = round(72.0 - 0.48 * eco, 1)
-                residual = round(gmas_ela - exp_gmas, 1)
-
-                sch_obj = {
-                    "code": f"{d_code}-{inst_num}",
-                    "name": inst_name,
+    # 3. Layer 2025-26 and 2026-27 GaDOE October FTE Enrollment (updates latest Fall enrollment, grades served, and new schools)
+    for yr_label, fte_path in (("2025-26", FTE_GRADE_2026), ("2026-27", FTE_GRADE_2027)):
+        fte_records = read_fte_grade_csv(fte_path)
+        added_fte = 0
+        for (d_code, instn), info in fte_records.items():
+            d_name = districts_names.setdefault(d_code, info["districtName"])
+            existing = schools_by_key.get((d_code, instn))
+            if existing:
+                if info["grades"]:
+                    existing["grades"] = info["grades"]
+                if info["studentCount"] is not None:
+                    existing["studentCount"] = info["studentCount"]
+            else:
+                schools_by_key[(d_code, instn)] = {
+                    "name": info["name"],
                     "districtCode": d_code,
                     "districtName": d_name,
-                    "grades": grades,
-                    "studentCount": random.randint(350, 2200),
-                    "ecoDisadvPct": eco,
-                    "gmasProficiency": gmas_ela,
-                    "gmasMath": gmas_math,
-                    "gmasSci": gmas_sci,
-                    "gmasAlg": gmas_alg,
-                    "gmasBio": gmas_bio,
-                    "expectedGmas": exp_gmas,
-                    "residual": residual,
-                    "gradRate": grad_rate,
-                    "attendanceRate": attendance_rate,
-                    "fesrRating": fesr_rating,
-                    "ppeDollars": ppe_dollars,
-                    "actComposite": act_composite,
-                    "apPassRate": ap_pass_rate,
-                    "teacherExpYears": teacher_exp,
-                    "spedPct": round(random.uniform(10.0, 22.0), 1),
-                    "blackPct": round(random.uniform(5.0, 60.0), 1),
-                    "whitePct": round(random.uniform(10.0, 80.0), 1),
-                    "hispPct": round(random.uniform(4.0, 30.0), 1),
-                    "asianPct": round(random.uniform(1.0, 12.0), 1)
+                    "grades": info["grades"],
+                    "studentCount": info["studentCount"],
+                    "ecoDisadvPct": None,
+                    "attendanceRate": None,
                 }
+                added_fte += 1
+        if fte_records:
+            print(f"Merged {len(fte_records):,} schools from {yr_label} GaDOE October FTE ({added_fte} new schools added).")
 
-                districts_map[d_code]["schools"].append(sch_obj)
-                all_schools.append(sch_obj)
+    districts_map = {
+        d_code: {"code": d_code, "name": d_name, "schools": []}
+        for d_code, d_name in districts_names.items()
+    }
+    all_schools = []
 
-    districts_list = list(districts_map.values())
-    districts_list.sort(key=lambda d: d["name"])
+    for (d_code, instn), rec in schools_by_key.items():
+        sch_obj = {
+            "code": f"{d_code}-{instn}",
+            "name": rec["name"],
+            "districtCode": d_code,
+            "districtName": districts_names[d_code],
+            "grades": rec["grades"],
+            "studentCount": rec["studentCount"],
+            "ecoDisadvPct": rec["ecoDisadvPct"],
+            "attendanceRate": rec["attendanceRate"],
+        }
+        districts_map[d_code]["schools"].append(sch_obj)
+        all_schools.append(sch_obj)
 
+    districts_list = sorted(districts_map.values(), key=lambda d: d["name"])
     for d in districts_list:
         d["schools"].sort(key=lambda s: s["name"])
+    all_schools.sort(key=lambda s: (s["districtName"], s["name"], s["code"]))
 
     output = {
-        "generatedAt": "2026-07-27T23:36:00Z",
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "sources": ["GOEWS Downloadable Data Repository", "GaDOE Georgia Insights Data Downloads"],
         "totalDistricts": len(districts_list),
         "totalSchools": len(all_schools),
         "districts": districts_list,
-        "allSchools": all_schools
+        "allSchools": all_schools,
     }
 
-    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2)
 
-    print(f"Comprehensive GOSA Database built with {len(districts_list)} Districts and {len(all_schools)} Schools!")
+    print(f"Built real Georgia directory database: {len(districts_list)} districts, {len(all_schools):,} schools (zero fabricated fields).")
     print(f"Saved to: {OUTPUT_FILE}")
+
 
 if __name__ == "__main__":
     build_comprehensive_db()

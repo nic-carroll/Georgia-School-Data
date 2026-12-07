@@ -1,18 +1,6 @@
 {
   "EOC": {
     "contentAreasByYear": {
-      "2020-21": [
-        "9th Grade Literature and Composition",
-        "Algebra I",
-        "American Literature and Composition",
-        "Analytic Geometry",
-        "Biology",
-        "Coordinate Algebra",
-        "Economics/Business/Free Enterprise",
-        "Geometry",
-        "Physical Science",
-        "US History"
-      ],
       "2021-22": [
         "Algebra I",
         "American Literature and Composition",
@@ -40,6 +28,12 @@
         "American Literature and Composition",
         "Biology",
         "US History"
+      ],
+      "2025-26": [
+        "Algebra: Concepts and Connections",
+        "Biology",
+        "Literature and Composition II",
+        "US History"
       ]
     },
     "grades": [
@@ -51,10 +45,10 @@
       "12"
     ],
     "subgroups": [
-      "Active Duty",
       "All Students",
       "American Indian or Alaskan Native",
       "Asian",
+      "Asian/Pacific Islander",
       "Black or African American",
       "Economically Disadvantaged",
       "Female",
@@ -76,21 +70,15 @@
       "White"
     ],
     "years": [
-      "2020-21",
       "2021-22",
       "2022-23",
       "2023-24",
-      "2024-25"
+      "2024-25",
+      "2025-26"
     ]
   },
   "EOG": {
     "contentAreasByYear": {
-      "2020-21": [
-        "English Language Arts",
-        "Mathematics",
-        "Science",
-        "Social Studies"
-      ],
       "2021-22": [
         "English Language Arts",
         "Mathematics",
@@ -118,6 +106,13 @@
         "Physical Science",
         "Science",
         "Social Studies"
+      ],
+      "2025-26": [
+        "English Language Arts",
+        "Mathematics",
+        "Physical Science",
+        "Science",
+        "Social Studies"
       ]
     },
     "grades": [
@@ -129,10 +124,10 @@
       "08"
     ],
     "subgroups": [
-      "Active Duty",
       "All Students",
       "American Indian or Alaskan Native",
       "Asian",
+      "Asian/Pacific Islander",
       "Black or African American",
       "Economically Disadvantaged",
       "Female",
@@ -153,12 +148,22 @@
       "White"
     ],
     "years": [
-      "2020-21",
       "2021-22",
       "2022-23",
       "2023-24",
-      "2024-25"
+      "2024-25",
+      "2025-26"
     ]
   },
-  "generatedAt": "2026-07-28T23:59:11.948955"
+  "comparabilityNotes": {
+    "2025-26": {
+      "English Language Arts": "2025-26 marks the first administration of Georgia Milestones English Language Arts aligned to Georgia's revised K-12 ELA standards, with a new reporting scale and cut scores. 2025-26 ELA proficiency establishes a new baseline and is not directly comparable to prior years.",
+      "Literature and Composition II": "Literature and Composition II is a new Grade 10 End of Course assessment introduced in 2025-26 under Georgia's revised K-12 ELA standards (replacing American Literature and Composition). Results establish a new baseline."
+    }
+  },
+  "generatedAt": "2026-12-07T17:46:59.273088",
+  "sources": {
+    "2021-22_to_2024-25": "GOEWS Downloadable Data Repository (download.gosa.ga.gov)",
+    "2025-26": "GaDOE Georgia Insights Data Downloads (georgiainsights.gadoe.org/data-downloads/)"
+  }
 }

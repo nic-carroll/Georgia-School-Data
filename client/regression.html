@@ -26,14 +26,17 @@
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "Georgia Milestones Achievement vs. Economic Disadvantage Regression",
-    "description": "Ordinary least squares linear regression, computed per Test Type (EOC/EOG) x Content Area x School Year, between each Georgia public school's % Economically Disadvantaged students (GOSA Attendance dataset) and its % of students Meeting or Exceeding expectations on Georgia Milestones (GOSA Milestones EOC/EOG datasets). Covers every Georgia school with both figures on record for a given combination -- not a sample.",
+    "description": "Ordinary least squares linear regression, computed per Test Type (EOC/EOG) x Content Area x School Year x Grade, between each Georgia public school's % Economically Disadvantaged students (GOEWS and GaDOE Georgia Insights Attendance datasets) and its % of students Meeting or Exceeding expectations on Georgia Milestones (GOEWS and GaDOE Georgia Insights Milestones EOC/EOG datasets). Covers every Georgia school with both figures on record for a given combination, not a sample.",
     "variableMeasured": [
-      { "@type": "PropertyValue", "name": "Predictor Variable (X)", "description": "% Economically Disadvantaged students (STUDENT_COUNT_ED / STUDENT_COUNT_ALL), school-level, from GOSA's Attendance dataset" },
-      { "@type": "PropertyValue", "name": "Response Variable (Y)", "description": "% of students scoring Proficient Learner or Distinguished Learner (Met + Exceeded expectations) on the selected Georgia Milestones EOC/EOG content area, All Students subgroup, All Grades" }
+      { "@type": "PropertyValue", "name": "Predictor Variable (X)", "description": "% Economically Disadvantaged students (Economically Disadvantaged / All Students), school-level, from GOEWS and GaDOE Georgia Insights Attendance datasets" },
+      { "@type": "PropertyValue", "name": "Response Variable (Y)", "description": "% of students scoring Proficient Learner or Distinguished Learner (Met + Exceeded expectations) on the selected Georgia Milestones EOC/EOG content area, All Students subgroup" }
     ],
-    "measurementTechnique": "Ordinary Least Squares (OLS) simple linear regression, computed per Test Type x Content Area x School Year combination",
-    "creator": { "@type": "Organization", "name": "Georgia Office of Student Achievement (GOSA)" },
-    "temporalCoverage": "2020-21/2024-25"
+    "measurementTechnique": "Ordinary Least Squares (OLS) simple linear regression, computed per Test Type x Content Area x School Year x Grade combination",
+    "creator": [
+      { "@type": "Organization", "name": "Governor's Office of Education and Workforce Strategy (GOEWS)" },
+      { "@type": "Organization", "name": "Georgia Department of Education (GaDOE) Georgia Insights" }
+    ],
+    "temporalCoverage": "2021-22/2025-26"
   }
   </script>
 
@@ -392,6 +395,26 @@
       padding: 0; margin: -1px; overflow: hidden;
       clip: rect(0,0,0,0); white-space: nowrap; border: 0;
     }
+
+    .comparability-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--brand-secondary);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--brand-text-primary);
+      margin-bottom: 1rem;
+    }
+    .comparability-note strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-primary);
+      margin-bottom: 0.15rem;
+    }
   </style>
 </head>
 <body>
@@ -410,7 +433,7 @@
       <div class="header-logo" id="headerLogo">GA</div>
       <div class="header-title">
         <h1 id="headerTitle">Georgia Educational Analytics</h1>
-        <p>Publicly Available GOSA Performance Data, Explored &amp; Compared</p>
+        <p>Publicly Available GOEWS and GaDOE Performance Data, Explored &amp; Compared</p>
       </div>
     </div>
   </header>
@@ -430,7 +453,8 @@
         Each dot below is one real Georgia public school. The chart plots that school's percentage of
         economically disadvantaged students against its Georgia Milestones achievement rate for the
         content area and year you select, and fits a real linear regression line across every school with
-        both figures on record — not a sample. Source: GOSA Attendance and Milestones EOC/EOG datasets.
+        both figures on record (not a sample). Sources: GOEWS and GaDOE Georgia Insights Attendance and
+        Milestones EOC/EOG datasets (2021-22 through 2025-26).
       </p>
     </div>
 
@@ -440,13 +464,13 @@
         <div class="control-box">
           <label for="regYearSelect">1. School Year</label>
           <select id="regYearSelect" onchange="onYearOrTestTypeChanged()">
-            <option value="">— Select —</option>
+            <option value="">Select...</option>
           </select>
         </div>
         <div class="control-box">
           <label for="regTestTypeSelect">2. Test Type</label>
           <select id="regTestTypeSelect" onchange="onYearOrTestTypeChanged()">
-            <option value="">— Select —</option>
+            <option value="">Select...</option>
             <option value="EOC">End of Course (EOC)</option>
             <option value="EOG">End of Grade (EOG)</option>
           </select>
@@ -454,13 +478,13 @@
         <div class="control-box">
           <label for="regContentAreaSelect">3. Content Area</label>
           <select id="regContentAreaSelect" onchange="onContentAreaChanged()">
-            <option value="">— Select year &amp; test type first —</option>
+            <option value="">Select year &amp; test type first</option>
           </select>
         </div>
         <div class="control-box">
           <label for="regGradeSelect">4. Grade Level</label>
           <select id="regGradeSelect" onchange="onCombinationChanged()">
-            <option value="">— Select content area first —</option>
+            <option value="">Select content area first</option>
           </select>
         </div>
         <hr class="controls-divider" />
@@ -488,7 +512,7 @@
         <div class="control-box">
           <label for="regSchoolSelect">8. School (highlight)</label>
           <select id="regSchoolSelect" onchange="onSchoolFilterChanged()" disabled>
-            <option value="">— Select a district first —</option>
+            <option value="">Select a district first</option>
           </select>
         </div>
         <div class="control-box">
@@ -524,6 +548,10 @@
 
     const GRADE_LABELS = { ALL: 'All Grades', '03': 'Grade 3', '04': 'Grade 4', '05': 'Grade 5', '06': 'Grade 6', '07': 'Grade 7', '08': 'Grade 8' };
     const LEVEL_COLORS_HEX = { Elementary: '#2a78d6', Middle: '#eb6834', High: '#1baf7a' };
+    const ELA_2026_NOTES = {
+      'English Language Arts': '2025-26 marks the first administration of Georgia Milestones English Language Arts aligned to Georgia\'s revised K-12 ELA standards, with a new reporting scale and cut scores. 2025-26 ELA proficiency establishes a new baseline and is not directly comparable to prior years.',
+      'Literature and Composition II': 'Literature and Composition II is a new Grade 10 End of Course assessment introduced in 2025-26 under Georgia\'s revised K-12 ELA standards (replacing American Literature and Composition). Results establish a new baseline.'
+    };
 
     async function initRegressionPage() {
       try {
@@ -542,7 +570,7 @@
 
     function populateYearDropdown() {
       const select = document.getElementById('regYearSelect');
-      select.innerHTML = '<option value="">— Select —</option>';
+      select.innerHTML = '<option value="">Select...</option>';
       const years = new Set([...(META.EOC.years || []), ...(META.EOG.years || [])]);
       Array.from(years).sort().reverse().forEach(yr => {
         const opt = document.createElement('option');
@@ -593,15 +621,15 @@
       const contentAreaSelect = document.getElementById('regContentAreaSelect');
 
       if (!year || !testType) {
-        contentAreaSelect.innerHTML = '<option value="">— Select year &amp; test type first —</option>';
-        resetGradeSelect('— Select content area first —');
+        contentAreaSelect.innerHTML = '<option value="">Select year &amp; test type first</option>';
+        resetGradeSelect('Select content area first');
         renderPrompt();
         return;
       }
 
       const tyMeta = META[testType] || { contentAreasByYear: {} };
       const areas = (tyMeta.contentAreasByYear && tyMeta.contentAreasByYear[year]) || [];
-      contentAreaSelect.innerHTML = '<option value="">— Select —</option>';
+      contentAreaSelect.innerHTML = '<option value="">Select...</option>';
       areas.forEach(area => {
         const opt = document.createElement('option');
         opt.value = area; opt.innerText = area;
@@ -610,7 +638,7 @@
       if (!areas.length) {
         contentAreaSelect.innerHTML = `<option value="">No ${testType} data for ${year}</option>`;
       }
-      resetGradeSelect('— Select content area first —');
+      resetGradeSelect('Select content area first');
       renderPrompt();
     }
 
@@ -625,14 +653,14 @@
       const gradeSelect = document.getElementById('regGradeSelect');
 
       if (!contentArea) {
-        resetGradeSelect('— Select content area first —');
+        resetGradeSelect('Select content area first');
         renderPrompt();
         return;
       }
 
       const tyMeta = META[testType] || { gradesByContentAreaYear: {} };
       const grades = ((tyMeta.gradesByContentAreaYear || {})[year] || {})[contentArea] || [];
-      gradeSelect.innerHTML = '<option value="">— Select —</option>';
+      gradeSelect.innerHTML = '<option value="">Select...</option>';
       // "ALL" first (the common case), then real grades in order.
       [...grades].sort((a, b) => (a === 'ALL' ? -1 : b === 'ALL' ? 1 : a.localeCompare(b))).forEach(g => {
         const opt = document.createElement('option');
@@ -652,11 +680,11 @@
       const schoolSelect = document.getElementById('regSchoolSelect');
 
       if (!SELECTED_DISTRICT_CODE) {
-        schoolSelect.innerHTML = '<option value="">— Select a district first —</option>';
+        schoolSelect.innerHTML = '<option value="">Select a district first</option>';
         schoolSelect.disabled = true;
       } else {
         const district = window.GEORGIA_GOSA_MASTER.districts.find(d => d.code === SELECTED_DISTRICT_CODE);
-        schoolSelect.innerHTML = '<option value="">— All schools in district (highlight) —</option>';
+        schoolSelect.innerHTML = '<option value="">All schools in district (highlight)</option>';
         schoolSelect.disabled = false;
         (district && district.schools || []).forEach(s => {
           const opt = document.createElement('option');
@@ -701,7 +729,7 @@
 
       const key = `${testType}_${slugify(contentArea)}_${year}_${grade}`;
       const fetchToken = ++LATEST_FETCH_TOKEN;
-      document.getElementById('regressionResultsArea').innerHTML = '<div class="no-data-card">Loading…</div>';
+      document.getElementById('regressionResultsArea').innerHTML = '<div class="no-data-card">Loading...</div>';
 
       let combo = DATA_CACHE[key];
       if (combo === undefined) {
@@ -794,9 +822,9 @@
         const bandCount = Math.max(1, Math.ceil(pct * residuals.length));
         bottomThresholdResidual = residuals[bandCount - 1];
         topThresholdResidual = residuals[residuals.length - bandCount];
-        highlightDescription = ` — highlighting top & bottom ${SELECTED_PERCENTILE}% by relative performance`;
+        highlightDescription = ` (highlighting top & bottom ${SELECTED_PERCENTILE}% by relative performance)`;
       }
-      const filterDescription = filterBits.length ? ` — filtered to ${filterBits.join(', ')}` : '';
+      const filterDescription = filterBits.length ? ` (filtered to ${filterBits.join(', ')})` : '';
 
       const width = 900, height = 520, margin = { top: 20, right: 30, bottom: 50, left: 55 };
       const plotW = width - margin.left - margin.right;
@@ -873,13 +901,19 @@
       const highlightDistrictName = HIGHLIGHT_DISTRICT_CODE
         ? (window.GEORGIA_GOSA_MASTER.districts.find(d => d.code === HIGHLIGHT_DISTRICT_CODE) || {}).name
         : '';
+      const totalDirSchools = (window.GEORGIA_GOSA_MASTER && window.GEORGIA_GOSA_MASTER.totalSchools) ? window.GEORGIA_GOSA_MASTER.totalSchools.toLocaleString() : '2,300+';
+      const elaNote = (year === '2025-26' && ELA_2026_NOTES[contentArea])
+        ? `<div class="comparability-note" role="note"><strong>GaDOE Standards &amp; Baseline Notice (${year})</strong>${ELA_2026_NOTES[contentArea]}</div>`
+        : '';
+      const dataSourceName = year === '2025-26' ? 'GaDOE Georgia Insights' : 'GOEWS';
 
       document.getElementById('regressionResultsArea').innerHTML = `
         <div class="viz-card">
+          ${elaNote}
           <div class="viz-header">
             <div class="viz-header-titles">
-              <h2>${testType} — ${contentArea}, ${GRADE_LABELS[grade] || grade} (${year})</h2>
-              <p>% Economically Disadvantaged (X) vs. % Met + Exceeded on Georgia Milestones (Y) — showing ${visibleDisplay} of ${nDisplay} real Georgia schools${filterDescription}${highlightDescription}</p>
+              <h2>${testType}: ${contentArea}, ${GRADE_LABELS[grade] || grade} (${year})</h2>
+              <p>% Economically Disadvantaged (X) vs. % Met + Exceeded on Georgia Milestones (Y): showing ${visibleDisplay} of ${nDisplay} real Georgia schools${filterDescription}${highlightDescription}</p>
             </div>
           </div>
           <div class="chart-container">
@@ -894,8 +928,8 @@
             Y axis, out of ${nDisplay} statewide. Correlation r = ${ols.r}, R-squared = ${ols.rSquared} (statewide, unfiltered). Elementary schools are blue,
             middle schools orange, high schools aqua.${topThresholdResidual !== null ? ` Two faint parallel lines mark the residual cutoffs for the top and bottom ${SELECTED_PERCENTILE}% by relative performance.` : ''} A full data table is available below the chart.
           </p>
-          ${selectedSchoolPoint ? `<div class="stat-box-sub" style="margin-top:0.5rem;">Highlighting <strong>${selectedSchoolPoint.name}</strong> (red) — ${selectedSchoolPoint.x}% economically disadvantaged, ${selectedSchoolPoint.y}% met + exceeded.</div>` : ''}
-          ${highlightedCount ? `<div class="stat-box-sub" style="margin-top:0.5rem;">Highlighting <strong>${highlightedCount}</strong> school${highlightedCount === 1 ? '' : 's'} from <strong>${highlightDistrictName}</strong> (amber ring) among the ${visibleDisplay} shown above — every other school stays visible for comparison.</div>` : ''}
+          ${selectedSchoolPoint ? `<div class="stat-box-sub" style="margin-top:0.5rem;">Highlighting <strong>${selectedSchoolPoint.name}</strong> (red): ${selectedSchoolPoint.x}% economically disadvantaged, ${selectedSchoolPoint.y}% met + exceeded.</div>` : ''}
+          ${highlightedCount ? `<div class="stat-box-sub" style="margin-top:0.5rem;">Highlighting <strong>${highlightedCount}</strong> school${highlightedCount === 1 ? '' : 's'} from <strong>${highlightDistrictName}</strong> (amber ring) among the ${visibleDisplay} shown above; every other school stays visible for comparison.</div>` : ''}
           <div class="chart-legend">
             <div class="legend-item"><span class="legend-swatch" style="background:var(--level-elementary)"></span> Elementary</div>
             <div class="legend-item"><span class="legend-swatch" style="background:var(--level-middle)"></span> Middle</div>
@@ -910,9 +944,9 @@
 
         <div class="stats-table-card">
           <h2>Regression Model Summary</h2>
-          <p>Statistical relationship between economic disadvantage and Milestones achievement — statewide model, unaffected by the filters above</p>
+          <p>Statistical relationship between economic disadvantage and Milestones achievement (statewide model, unaffected by the filters above)</p>
           <table class="ols-table" id="olsStatsTable">
-            <caption>OLS linear regression, ${contentArea} (${testType}), ${GRADE_LABELS[grade] || grade}, ${year} — real GOSA data, ${nDisplay} schools statewide</caption>
+            <caption>OLS linear regression, ${contentArea} (${testType}), ${GRADE_LABELS[grade] || grade}, ${year}: real ${dataSourceName} data, ${nDisplay} schools statewide</caption>
             <thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>
             <tbody>
               <tr><th scope="row">Correlation Coefficient (r)</th><td>${ols.r} (${Math.abs(ols.r) >= 0.7 ? 'Strong' : Math.abs(ols.r) >= 0.4 ? 'Moderate' : 'Weak'} ${ols.r < 0 ? 'Negative' : 'Positive'})</td></tr>
@@ -920,13 +954,13 @@
               <tr><th scope="row">Slope (β)</th><td>${ols.slope} percentage points of achievement per 1% increase in economic disadvantage</td></tr>
               <tr><th scope="row">Intercept</th><td>${ols.intercept}</td></tr>
               <tr><th scope="row">Equation</th><td>${ols.equation}</td></tr>
-              <tr><th scope="row">Schools in Model</th><td>${nDisplay} of Georgia's ~2,301 public schools (every school with both a reported ED% and Milestones result for this combination)</td></tr>
+              <tr><th scope="row">Schools in Model</th><td>${nDisplay} of Georgia's ${totalDirSchools} public schools (every school with both a reported ED% and Milestones result for this combination)</td></tr>
               <tr><th scope="row">Schools Currently Shown</th><td>${visibleDisplay}${filterDescription || ' (no filters applied)'}</td></tr>
             </tbody>
           </table>
 
           <button class="data-table-toggle" id="dataTableToggle" onclick="toggleSchoolTable()" aria-expanded="false" aria-controls="schoolTableWrap">Show ${visibleDisplay} shown schools as a table</button>
-          <div class="school-table-wrap" id="schoolTableWrap">
+          <div class="school-table-wrap" id="schoolTableWrap" tabindex="0" role="region" aria-label="Filtered schools regression data">
             <table class="school-table">
               <thead>
                 <tr><th scope="col">School</th><th scope="col">District</th><th scope="col">Level</th><th scope="col">% Econ. Disadv.</th><th scope="col">% Met + Exceeded</th></tr>
