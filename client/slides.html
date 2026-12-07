@@ -519,6 +519,7 @@
     <a href="regression.html">Regression Analysis</a>
     <a href="schoolprofile.html">School Profile</a>
     <a href="slides.html" class="active" aria-current="page">Slide Deck Builder</a>
+    <a href="catalog.html">Data Catalog</a>
   </nav>
 
   <main class="main-container">
@@ -527,9 +528,9 @@
       <h2>Slide Deck Builder</h2>
       <p>
         Assemble a branded, presentation-ready deck straight from the real GOEWS and GaDOE Georgia Insights
-        data in this dashboard (achievement tables, regression models, and school profiles) alongside your own
-        title and narrative slides. Present it full-screen from the browser, or export a real, editable
-        PowerPoint file styled with your brand.
+        data in this dashboard (achievement tables, regression models, school demographics, CCRPI &amp; climate
+        accountability, and peer comparisons) alongside your own title and narrative slides. Present it
+        full-screen from the browser, or export a real, editable PowerPoint file styled with your brand.
       </p>
     </div>
 
@@ -587,6 +588,7 @@
           <button class="type-pill" data-type="drilldown" onclick="switchEditorType('drilldown')">Achievement Table</button>
           <button class="type-pill" data-type="regression" onclick="switchEditorType('regression')">Regression Chart</button>
           <button class="type-pill" data-type="profile-demo" onclick="switchEditorType('profile-demo')">Demographics</button>
+          <button class="type-pill" data-type="profile-accountability" onclick="switchEditorType('profile-accountability')">Accountability &amp; Climate</button>
           <button class="type-pill" data-type="profile-score" onclick="switchEditorType('profile-score')">Score Trend</button>
           <button class="type-pill" data-type="profile-peers" onclick="switchEditorType('profile-peers')">Peer Comparison</button>
         </div>
@@ -801,6 +803,7 @@
     const SLIDE_TYPE_LABELS = {
       title: 'Title', bullets: 'Bullets', drilldown: 'Achievement Table',
       regression: 'Regression Chart', 'profile-demo': 'Demographics',
+      'profile-accountability': 'Accountability & Climate',
       'profile-score': 'Score Trend', 'profile-peers': 'Peer Comparison',
     };
 
@@ -1020,17 +1023,25 @@
       CURRENT_EDITOR_TYPE = type;
       document.querySelectorAll('.type-pill').forEach(p => p.classList.toggle('active', p.dataset.type === type));
       document.querySelectorAll('.editor-panel').forEach(p => p.classList.remove('active'));
-      const panelId = { title: 'editorTitle', bullets: 'editorBullets', drilldown: 'editorDrilldown', regression: 'editorRegression', 'profile-demo': 'editorProfile', 'profile-score': 'editorProfile', 'profile-peers': 'editorProfile' }[type];
+      const panelId = { title: 'editorTitle', bullets: 'editorBullets', drilldown: 'editorDrilldown', regression: 'editorRegression', 'profile-demo': 'editorProfile', 'profile-accountability': 'editorProfile', 'profile-score': 'editorProfile', 'profile-peers': 'editorProfile' }[type];
       document.getElementById(panelId).classList.add('active');
 
-      const isDemoOnly = type === 'profile-demo';
+      const isSchoolOnly = (type === 'profile-demo' || type === 'profile-accountability');
       if (panelId === 'editorProfile') {
-        document.getElementById('profDemoOnlyNote').style.display = isDemoOnly ? 'block' : 'none';
-        document.getElementById('profScoreDivider').style.display = isDemoOnly ? 'none' : 'block';
-        document.getElementById('profTestTypeBox').style.display = isDemoOnly ? 'none' : 'flex';
-        document.getElementById('profContentAreaBox').style.display = isDemoOnly ? 'none' : 'flex';
-        document.getElementById('profPeerScopeBox').style.display = isDemoOnly ? 'none' : 'flex';
-        if (document.getElementById('profGradeBox').dataset.wantsShow !== '1') document.getElementById('profGradeBox').style.display = 'none';
+        const noteEl = document.getElementById('profDemoOnlyNote');
+        noteEl.textContent = type === 'profile-accountability'
+          ? 'Accountability & Climate only needs a school selected above.'
+          : 'Demographics only needs a school selected above.';
+        noteEl.style.display = isSchoolOnly ? 'block' : 'none';
+        document.getElementById('profScoreDivider').style.display = isSchoolOnly ? 'none' : 'block';
+        document.getElementById('profTestTypeBox').style.display = isSchoolOnly ? 'none' : 'flex';
+        document.getElementById('profContentAreaBox').style.display = isSchoolOnly ? 'none' : 'flex';
+        document.getElementById('profPeerScopeBox').style.display = isSchoolOnly ? 'none' : 'flex';
+        if (isSchoolOnly || document.getElementById('profGradeBox').dataset.wantsShow !== '1') {
+          document.getElementById('profGradeBox').style.display = 'none';
+        } else {
+          document.getElementById('profGradeBox').style.display = '';
+        }
       }
 
       if (type === 'drilldown') {
@@ -1062,7 +1073,7 @@
       else if (type === 'bullets') ready = !!document.getElementById('bulletsHeadingInput').value.trim();
       else if (type === 'drilldown') ready = !!DD_PENDING;
       else if (type === 'regression') ready = !!REG_PENDING;
-      else if (type === 'profile-demo') ready = !!PROF_SELECTED_SCHOOL;
+      else if (type === 'profile-demo' || type === 'profile-accountability') ready = !!PROF_SELECTED_SCHOOL;
       else if (type === 'profile-score' || type === 'profile-peers') ready = !!(PROF_LAST_CHART_DATA && PROF_LAST_CHART_DATA.length);
       btn.disabled = !ready;
       btn.textContent = EDITING_SLIDE_ID ? 'Update Slide' : 'Add to Deck';
@@ -1087,6 +1098,9 @@
       } else if (type === 'profile-demo') {
         if (!PROF_SELECTED_SCHOOL) return;
         data = buildProfileDemoCapture();
+      } else if (type === 'profile-accountability') {
+        if (!PROF_SELECTED_SCHOOL) return;
+        data = buildProfileAccountabilityCapture();
       } else if (type === 'profile-score') {
         if (!PROF_LAST_CHART_DATA || !PROF_LAST_CHART_DATA.length) return;
         data = buildProfileScoreCapture();
@@ -1138,6 +1152,7 @@
         case 'drilldown': return `${d.schoolName}: ${d.contentArea}, ${d.gradeLabel} (${d.year})`;
         case 'regression': return `${d.combo.testType} ${d.combo.contentArea}, ${d.combo.year}`;
         case 'profile-demo': return `${d.schoolName}: Demographics`;
+        case 'profile-accountability': return `${d.schoolName}: Accountability & Climate`;
         case 'profile-score': return `${d.schoolName}: ${d.contentArea} Trend`;
         case 'profile-peers': return `${d.schoolName}: Peer Comparison`;
         default: return 'Slide';
@@ -1237,6 +1252,7 @@
           case 'drilldown': inner = renderDrilldownSlideHTML(slide.data); break;
           case 'regression': inner = renderRegressionSlideHTML(slide.data); break;
           case 'profile-demo': inner = renderProfileDemoSlideHTML(slide.data); break;
+          case 'profile-accountability': inner = renderProfileAccountabilitySlideHTML(slide.data); break;
           case 'profile-score': inner = renderProfileScoreSlideHTML(slide.data); break;
           case 'profile-peers': inner = renderProfilePeersSlideHTML(slide.data); break;
           default: inner = '<div class="no-data-card">Unknown slide type</div>';
@@ -1553,6 +1569,123 @@
                 </tbody>
               </table>
               ${anyPartial ? '<p class="suppressed-note" style="margin-top:0.75rem;">* Total enrollment that year is a real partial sum where select grade-level counts were suppressed for student privacy.</p>' : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- School Profile: Accountability & Climate ---------------- */
+    const PROF_CLUSTER_NAMES = { E: 'Elementary Band', M: 'Middle Band', H: 'High Band' };
+    const PROF_ACCOUNTABILITY_YEARS = ['2022-23', '2023-24', '2024-25'];
+
+    function buildAccountabilityTableModel(data) {
+      const byYear = (data.accountability && data.accountability.years) || {};
+      const years = (data.years && data.years.length) ? data.years : PROF_ACCOUNTABILITY_YEARS;
+      const yearsData = years.map(y => byYear[y] || null);
+      const hasData = yearsData.some(r => r && (
+        (r.ccrpi && r.ccrpi.length) ||
+        r.climateStars != null ||
+        r.gradRate4Yr != null ||
+        r.onTimeGradRate != null
+      ));
+      if (!hasData) return null;
+
+      const sections = [];
+      const activeClusters = ['E', 'M', 'H'].filter(cl =>
+        yearsData.some(r => r && (r.ccrpi || []).some(c => c.cluster === cl))
+      );
+      activeClusters.forEach(cl => {
+        const title = activeClusters.length > 1
+          ? `CCRPI Components (${PROF_CLUSTER_NAMES[cl] || cl})`
+          : 'CCRPI Component Scores (0 to 100 Scale)';
+        const metrics = [
+          ['Content Mastery', 'contentMastery'],
+          ['Progress', 'progress'],
+          ['Closing Gaps', 'closingGaps'],
+          ['Readiness', 'readiness'],
+        ];
+        if (cl === 'H' || yearsData.some(r => r && (r.ccrpi || []).some(c => c.cluster === cl && c.graduationComponent != null))) {
+          metrics.push(['Graduation Rate Component', 'graduationComponent']);
+        }
+        const rows = metrics.map(([label, field]) => ({
+          label,
+          values: yearsData.map(r => {
+            const found = r && (r.ccrpi || []).find(c => c.cluster === cl);
+            const v = found ? found[field] : null;
+            return (v === null || v === undefined) ? null : String(v);
+          }),
+        }));
+        sections.push({ title, rows });
+      });
+
+      if (yearsData.some(r => r && r.climateStars != null)) {
+        sections.push({
+          title: 'School Climate',
+          rows: [{
+            label: 'Climate Star Rating',
+            values: years.map((yr, idx) => {
+              const r = yearsData[idx];
+              if (!r || r.climateStars == null) return yr === '2022-23' ? 'Paused statewide' : null;
+              return `${r.climateStars} / 5 Stars${r.climateGroup ? ` (${r.climateGroup})` : ''}`;
+            }),
+          }],
+        });
+      }
+
+      if (yearsData.some(r => r && (r.gradRate4Yr != null || r.onTimeGradRate != null))) {
+        const gradRows = [{
+          label: '4-Year Cohort Graduation Rate',
+          values: yearsData.map(r => {
+            if (!r || r.gradRate4Yr == null) return null;
+            const counts = (r.gradTotal != null && r.gradCohortSize != null)
+              ? ` (${r.gradTotal.toLocaleString()}/${r.gradCohortSize.toLocaleString()})`
+              : '';
+            return `${r.gradRate4Yr}%${counts}`;
+          }),
+        }];
+        if (yearsData.some(r => r && r.onTimeGradRate != null)) {
+          gradRows.push({
+            label: 'On-Time Graduation Rate (SB 431)',
+            values: yearsData.map(r => (!r || r.onTimeGradRate == null) ? null : `${r.onTimeGradRate}%`),
+          });
+        }
+        sections.push({ title: 'Graduation Rates (All Students)', rows: gradRows });
+      }
+      return { years, sections };
+    }
+
+    function renderProfileAccountabilitySlideHTML(data) {
+      const model = buildAccountabilityTableModel(data);
+      if (!model) {
+        return `<div class="no-data-card"><strong>No accountability record available</strong>${escapeHTML(data.schoolName)} has no reported CCRPI, Climate Star Rating, or Graduation Rate data on record for 2022-23 through 2024-25.</div>`;
+      }
+      const headerCells = model.years.map(y => `<th scope="col">${escapeHTML(y)}</th>`).join('');
+      const colspan = model.years.length + 1;
+      const bodyHtml = model.sections.map(sec => {
+        const secRow = `<tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">${escapeHTML(sec.title)}</th></tr>`;
+        const dataRows = sec.rows.map(r => {
+          const cells = r.values.map(v =>
+            (v === null || v === 'Paused statewide')
+              ? `<td class="demo-no-data">${v || 'Not reported'}</td>`
+              : `<td>${escapeHTML(v)}</td>`
+          ).join('');
+          return `<tr><td>${escapeHTML(r.label)}</td>${cells}</tr>`;
+        }).join('');
+        return secRow + dataRows;
+      }).join('');
+
+      return `
+        <div>
+          <div class="breadcrumb-note">${escapeHTML(data.schoolName)} · ${escapeHTML(data.districtName)}</div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <h3>Accountability, Climate &amp; Graduation</h3>
+              <div class="stat-box-sub">Real GaDOE Georgia Insights CCRPI Component Scores, School Climate Star Ratings, and Cohort Graduation Rates</div>
+              <table class="demo-table">
+                <thead><tr><th scope="col"></th>${headerCells}</tr></thead>
+                <tbody>${bodyHtml}</tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2098,6 +2231,7 @@
        ================================================================= */
     let PROF_META = null;
     let PROF_ENROLLMENT_DATA = null;
+    let PROF_ACCOUNTABILITY_DATA = null;
     let PROF_SELECTED_SCHOOL = null;
     let PROF_SELECTED_TEST_TYPE = '';
     let PROF_SELECTED_CONTENT_AREA = '';
@@ -2109,16 +2243,19 @@
 
     async function profInit() {
       try {
-        const [regResp, enrollResp] = await Promise.all([
+        const [regResp, enrollResp, acctResp] = await Promise.all([
           fetch('data/regression/_meta.json'),
           fetch('data/enrollment/enrollment_profile.json'),
+          fetch('data/accountability/accountability_profile.json'),
         ]);
         PROF_META = await regResp.json();
         PROF_ENROLLMENT_DATA = await enrollResp.json();
+        PROF_ACCOUNTABILITY_DATA = acctResp.ok ? await acctResp.json() : { years: [], schools: {} };
       } catch (e) {
         console.error('Could not load profile data', e);
         PROF_META = { EOC: { years: [], contentAreasByYear: {}, gradesByContentAreaYear: {} }, EOG: { years: [], contentAreasByYear: {}, gradesByContentAreaYear: {} } };
         PROF_ENROLLMENT_DATA = {};
+        PROF_ACCOUNTABILITY_DATA = { years: [], schools: {} };
       }
       profPopulateDistrictDropdown();
     }
@@ -2323,6 +2460,15 @@
       const s = PROF_SELECTED_SCHOOL;
       return { schoolCode: s.code, schoolName: s.name, districtName: s.districtName, level: s.level, enrollment: (PROF_ENROLLMENT_DATA && PROF_ENROLLMENT_DATA[s.code]) || null };
     }
+    function buildProfileAccountabilityCapture() {
+      const s = PROF_SELECTED_SCHOOL;
+      const acctRoot = PROF_ACCOUNTABILITY_DATA || { years: PROF_ACCOUNTABILITY_YEARS, schools: {} };
+      return {
+        schoolCode: s.code, schoolName: s.name, districtName: s.districtName, level: s.level,
+        years: (acctRoot.years && acctRoot.years.length) ? acctRoot.years : PROF_ACCOUNTABILITY_YEARS,
+        accountability: deepClone((acctRoot.schools && acctRoot.schools[s.code]) || null),
+      };
+    }
     function buildProfileScoreCapture() {
       const s = PROF_SELECTED_SCHOOL;
       return {
@@ -2352,6 +2498,8 @@
       }
       if (CURRENT_EDITOR_TYPE === 'profile-demo') {
         renderSlidePreview({ type: 'profile-demo', data: buildProfileDemoCapture() }, document.getElementById('slidePreview'));
+      } else if (CURRENT_EDITOR_TYPE === 'profile-accountability') {
+        renderSlidePreview({ type: 'profile-accountability', data: buildProfileAccountabilityCapture() }, document.getElementById('slidePreview'));
       } else if (!PROF_LAST_CHART_DATA || !PROF_LAST_CHART_DATA.length) {
         renderPreviewPrompt('Choose a test type, subject, and grade to preview.');
       } else if (CURRENT_EDITOR_TYPE === 'profile-score') {
@@ -2746,6 +2894,29 @@
       }
     }
 
+    function pptxProfileAccountabilitySlide(pptx, s, data, brand, font) {
+      s.addText(`${data.schoolName}: Accountability, Climate & Graduation`, { x: 0.5, y: 0.35, w: 12.3, h: 0.6, fontSize: 22, bold: true, color: brand.primary, fontFace: font });
+      const model = buildAccountabilityTableModel(data);
+      if (!model) {
+        s.addText('No reported CCRPI, Climate Star Rating, or Graduation Rate data on record for this school.', { x: 0.6, y: 1.3, w: 11, h: 1, fontSize: 16, color: brand.textSecondary, fontFace: font });
+        return;
+      }
+      const headerFill = { fill: { color: brand.primary }, color: 'FFFFFF', bold: true, fontFace: font };
+      const sectionFill = { fill: { color: 'F1F5F9' }, color: brand.textSecondary, bold: true, fontFace: font, fontSize: 10, colspan: model.years.length + 1 };
+      const rows = [
+        [{ text: '', options: headerFill }, ...model.years.map(y => ({ text: y, options: headerFill }))],
+      ];
+      model.sections.forEach(sec => {
+        rows.push([{ text: sec.title, options: sectionFill }]);
+        sec.rows.forEach(r => {
+          rows.push([r.label, ...r.values.map(v => v || 'Not reported')]);
+        });
+      });
+      const yearColW = +(8.8 / model.years.length).toFixed(2);
+      const colW = [3.5, ...model.years.map(() => yearColW)];
+      s.addTable(rows, { x: 0.5, y: 1.2, w: 12.3, h: 5.6, fontSize: 11.5, color: brand.textPrimary, fontFace: font, border: { type: 'solid', color: 'E2E8F0', pt: 0.5 }, colW, valign: 'middle', autoPage: false });
+    }
+
     async function addSlideToPptx(pptx, s, slide, brand, font) {
       switch (slide.type) {
         case 'title': return pptxTitleSlide(pptx, s, slide.data, brand, font);
@@ -2753,6 +2924,7 @@
         case 'drilldown': return pptxDrilldownSlide(pptx, s, slide.data, brand, font);
         case 'regression': return await pptxRegressionSlide(pptx, s, slide.data, brand, font);
         case 'profile-demo': return pptxProfileDemoSlide(pptx, s, slide.data, brand, font);
+        case 'profile-accountability': return pptxProfileAccountabilitySlide(pptx, s, slide.data, brand, font);
         case 'profile-score': return await pptxProfileScoreSlide(pptx, s, slide.data, brand, font);
         case 'profile-peers': return pptxProfilePeersSlide(pptx, s, slide.data, brand, font);
       }

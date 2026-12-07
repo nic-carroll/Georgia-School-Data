@@ -463,6 +463,57 @@
     }
     table.school-table .this-school-row { background: #FEF2F2; }
 
+    .survey-subbox {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--brand-border);
+    }
+    .survey-subbox h4 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .survey-subbox p {
+      font-size: 0.8rem;
+      color: var(--brand-text-secondary);
+      margin-bottom: 0.7rem;
+    }
+    .survey-links-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .survey-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--brand-border);
+      background: #F8FAFC;
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .survey-link-pill:hover {
+      background: #EFF6FF;
+      border-color: var(--brand-accent);
+    }
+    .survey-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      letter-spacing: 0.03em;
+    }
+
     .visually-hidden {
       position: absolute; width: 1px; height: 1px;
       padding: 0; margin: -1px; overflow: hidden;
@@ -496,6 +547,7 @@
     <a href="regression.html">Regression Analysis</a>
     <a href="schoolprofile.html" class="active" aria-current="page">School Profile</a>
     <a href="slides.html">Slide Deck Builder</a>
+    <a href="catalog.html">Data Catalog</a>
   </nav>
 
   <main class="main-container">
@@ -503,10 +555,11 @@
     <div class="hero-card">
       <h2>School Profile</h2>
       <p>
-        Look up one real Georgia public school: its Fall total enrollment, ethnicity and gender breakdown
-        (GOEWS Enrollment and GaDOE Georgia Insights October FTE datasets through Fall 2026-27), and a 3-year
-        trend of Georgia Milestones achievement by subject (GOEWS and GaDOE Milestones EOC/EOG datasets through
-        2025-26), compared against other schools at the same level (Elementary, Middle, or High).
+        Look up one real Georgia public school: its 4-year Fall enrollment and demographic breakdown
+        (through Fall 2026-27), 3-year CCRPI component scores, School Climate Star Ratings, and cohort
+        graduation rates (2022-23 through 2024-25), direct Whole Child survey workbooks (School Climate
+        and Student Health Surveys from GaDOE Georgia Insights), and 3-year Georgia Milestones trends
+        (through 2025-26) compared against same-level peers.
       </p>
     </div>
 
@@ -563,6 +616,7 @@
   <script>
     let REG_META = null;
     let ENROLLMENT_DATA = null;
+    let ACCOUNTABILITY_DATA = null;
     let MILESTONES_META = null; // loaded from data/milestones/_meta.json -- real per-test-type year list, used only to know which chunk years to check for school coverage
     let SELECTED_SCHOOL = null; // { code, name, districtCode, districtName, grades, level }
     let SELECTED_TEST_TYPE = '';
@@ -592,20 +646,23 @@
 
     async function initProfilePage() {
       try {
-        const [regResp, enrollResp, milestonesResp] = await Promise.all([
+        const [regResp, enrollResp, milestonesResp, acctResp] = await Promise.all([
           fetch('data/regression/_meta.json'),
           fetch('data/enrollment/enrollment_profile.json'),
           fetch('data/milestones/_meta.json'),
+          fetch('data/accountability/accountability_profile.json'),
         ]);
         REG_META = await regResp.json();
         ENROLLMENT_DATA = await enrollResp.json();
         MILESTONES_META = await milestonesResp.json();
+        ACCOUNTABILITY_DATA = acctResp.ok ? await acctResp.json() : { years: [], schools: {}, districtSurveys: {} };
       } catch (e) {
         console.error('Could not load profile data', e);
         REG_META = { EOC: { years: [], contentAreasByYear: {}, gradesByContentAreaYear: {} },
                      EOG: { years: [], contentAreasByYear: {}, gradesByContentAreaYear: {} } };
         ENROLLMENT_DATA = {};
         MILESTONES_META = { EOC: { years: [] }, EOG: { years: [] } };
+        ACCOUNTABILITY_DATA = { years: [], schools: {}, districtSurveys: {} };
       }
       populateDistrictDropdown();
       renderPrompt();
@@ -876,6 +933,7 @@
         </div>
       `;
       html += renderDemographicsCard(s.code);
+      html += renderAccountabilityCard(s);
       document.getElementById('profileResultsArea').innerHTML = html;
 
       const needsScores = SELECTED_TEST_TYPE && SELECTED_CONTENT_AREA && SELECTED_GRADE;
@@ -884,6 +942,147 @@
       } else {
         renderScorePrompt();
       }
+    }
+
+    const CLUSTER_NAMES = { E: 'Elementary Band', M: 'Middle Band', H: 'High Band' };
+
+    function renderAccountabilityCard(school) {
+      const acctRoot = ACCOUNTABILITY_DATA || { years: [], schools: {}, districtSurveys: {} };
+      const acctYears = (acctRoot.years && acctRoot.years.length) ? acctRoot.years : ['2022-23', '2023-24', '2024-25'];
+      const schoolEntry = (acctRoot.schools && acctRoot.schools[school.code]) || null;
+      const byYear = (schoolEntry && schoolEntry.years) || {};
+      const schoolSurveys = (schoolEntry && schoolEntry.surveys) || [];
+      const districtSurveys = (acctRoot.districtSurveys && acctRoot.districtSurveys[school.districtCode]) || [];
+
+      const yearsData = acctYears.map(y => byYear[y] || null);
+      const hasAnyTableData = yearsData.some(r => r && (
+        (r.ccrpi && r.ccrpi.length) ||
+        r.climateStars != null ||
+        r.gradRate4Yr != null ||
+        r.onTimeGradRate != null
+      ));
+
+      if (!hasAnyTableData && !schoolSurveys.length && !districtSurveys.length) {
+        return '';
+      }
+
+      const colspan = acctYears.length + 1;
+      const headerCells = acctYears.map(y => `<th scope="col">${y}</th>`).join('');
+      let tableHtml = '';
+
+      if (hasAnyTableData) {
+        // Discover every Grade Cluster (E, M, H) this school reports across the 3 years
+        const clusterOrder = ['E', 'M', 'H'];
+        const activeClusters = clusterOrder.filter(cl =>
+          yearsData.some(r => r && (r.ccrpi || []).some(c => c.cluster === cl))
+        );
+
+        let bodyRows = '';
+        activeClusters.forEach(cl => {
+          const sectionTitle = activeClusters.length > 1
+            ? `CCRPI Components (${CLUSTER_NAMES[cl] || cl})`
+            : 'CCRPI Component Scores (0 to 100 Scale)';
+          bodyRows += `<tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">${sectionTitle}</th></tr>`;
+
+          const ccrpiMetrics = [
+            ['Content Mastery', 'contentMastery'],
+            ['Progress', 'progress'],
+            ['Closing Gaps', 'closingGaps'],
+            ['Readiness', 'readiness'],
+          ];
+          if (cl === 'H' || yearsData.some(r => r && (r.ccrpi || []).some(c => c.cluster === cl && c.graduationComponent != null))) {
+            ccrpiMetrics.push(['Graduation Rate Component', 'graduationComponent']);
+          }
+
+          ccrpiMetrics.forEach(([label, field]) => {
+            const cells = yearsData.map(r => {
+              const found = r && (r.ccrpi || []).find(c => c.cluster === cl);
+              const val = found ? found[field] : null;
+              return (val === null || val === undefined)
+                ? '<td class="demo-no-data">Not reported</td>'
+                : `<td>${val}</td>`;
+            }).join('');
+            bodyRows += `<tr><td>${label}</td>${cells}</tr>`;
+          });
+        });
+
+        // School Climate Star Rating row
+        const hasClimate = yearsData.some(r => r && r.climateStars != null);
+        if (hasClimate) {
+          bodyRows += `<tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">School Climate</th></tr>`;
+          const climateCells = acctYears.map((yr, idx) => {
+            const r = yearsData[idx];
+            if (!r || r.climateStars == null) {
+              return `<td class="demo-no-data">${yr === '2022-23' ? 'Paused statewide' : 'Not reported'}</td>`;
+            }
+            const groupSuffix = r.climateGroup ? ` (${r.climateGroup})` : '';
+            return `<td>${r.climateStars} / 5 ★${groupSuffix}</td>`;
+          }).join('');
+          bodyRows += `<tr><td>Climate Star Rating</td>${climateCells}</tr>`;
+        }
+
+        // Graduation Rate rows (shown for High / K-12 schools with a reported cohort)
+        const hasGrad = yearsData.some(r => r && (r.gradRate4Yr != null || r.onTimeGradRate != null));
+        if (hasGrad) {
+          bodyRows += `<tr class="demo-section-row"><th scope="rowgroup" colspan="${colspan}">Graduation Rates (All Students)</th></tr>`;
+          const acgrCells = yearsData.map(r => {
+            if (!r || r.gradRate4Yr == null) return '<td class="demo-no-data">Not reported</td>';
+            const counts = (r.gradTotal != null && r.gradCohortSize != null)
+              ? ` (${r.gradTotal.toLocaleString()} / ${r.gradCohortSize.toLocaleString()})`
+              : '';
+            return `<td>${r.gradRate4Yr}%${counts}</td>`;
+          }).join('');
+          bodyRows += `<tr><td>4-Year Cohort Graduation Rate</td>${acgrCells}</tr>`;
+
+          if (yearsData.some(r => r && r.onTimeGradRate != null)) {
+            const onTimeCells = yearsData.map(r =>
+              (!r || r.onTimeGradRate == null)
+                ? '<td class="demo-no-data">Not reported</td>'
+                : `<td>${r.onTimeGradRate}%</td>`
+            ).join('');
+            bodyRows += `<tr><td>On-Time Graduation Rate (SB 431)</td>${onTimeCells}</tr>`;
+          }
+        }
+
+        tableHtml = `
+          <div class="demo-table-wrap" tabindex="0" role="region" aria-label="School CCRPI, Climate Star Rating, and Graduation Rates by year">
+            <table class="demo-table">
+              <thead><tr><th scope="col"></th>${headerCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const formatSurveyPills = list => list.map(item => {
+        const shortName = item.survey === 'Georgia School Climate Survey' ? 'School Climate Survey' : 'Student Health Survey';
+        const bandTag = item.band ? ` · ${item.band}` : '';
+        const ext = (item.filename.split('.').pop() || 'XLSX').toUpperCase();
+        return `<a class="survey-link-pill" href="${item.url}" target="_blank" rel="noopener"><span class="survey-badge">${item.year} ${ext}</span><span>${shortName}${bandTag}</span></a>`;
+      }).join('');
+
+      let surveysHtml = '';
+      if (schoolSurveys.length || districtSurveys.length) {
+        surveysHtml = `
+          <div class="survey-subbox">
+            <h4>Whole Child Survey Workbooks (GaDOE Georgia Insights Tabs 2 &amp; 3)</h4>
+            <p>Official downloadable response workbooks published on GaDOE Georgia Insights for ${school.name} and ${school.districtName}.</p>
+            ${schoolSurveys.length ? `<div class="survey-links-wrap">${formatSurveyPills(schoolSurveys)}</div>` : '<p class="suppressed-note">No individual school survey workbooks published for this school.</p>'}
+            ${districtSurveys.length ? `<details style="margin-top:0.65rem;"><summary style="cursor:pointer; font-size:0.8rem; font-weight:700; color:var(--brand-primary);">View ${districtSurveys.length} ${school.districtName} District Survey Workbook${districtSurveys.length === 1 ? '' : 's'} (Tab 2)</summary><div class="survey-links-wrap" style="margin-top:0.55rem;">${formatSurveyPills(districtSurveys)}</div></details>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stats-grid">
+          <div class="stat-box">
+            <h3>Accountability, Climate &amp; Graduation</h3>
+            <div class="stat-box-sub">Real GaDOE Georgia Insights CCRPI Scoring by Component, School Climate Star Ratings, and 4-Year Adjusted Cohort &amp; On-Time Graduation Rates (2022-23 through 2024-25).</div>
+            ${tableHtml}
+            ${surveysHtml}
+          </div>
+        </div>
+      `;
     }
 
     // Score chart and its "not ready yet" prompt always render into the same

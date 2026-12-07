@@ -1,225 +1,336 @@
 {
-  "timestamp": "2026-12-07T17:45:01.354074",
+  "timestamp": "2026-12-07T18:55:32.676146",
   "sources": {
     "goews_repository": "https://download.gosa.ga.gov/",
     "goews_portal": "https://goews.georgia.gov/dashboards-data-report-card/downloadable-data",
     "gadoe_georgia_insights": "https://georgiainsights.gadoe.org/data-downloads/"
   },
   "tracked_by_source": {
-    "goews_repository": 410,
-    "gadoe_georgia_insights": 141
+    "goews_repository": 412,
+    "gadoe_georgia_insights": 165
   },
-  "total_tracked_files": 551,
-  "new_files_count": 20,
-  "refetched_files_count": 0,
+  "total_tracked_files": 577,
+  "new_files_count": 26,
+  "refetched_files_count": 5,
   "updated_files_count": 0,
-  "unchanged_files_count": 531,
-  "skipped_filtered_this_run": 546,
+  "unchanged_files_count": 546,
+  "skipped_filtered_this_run": 528,
   "blocked_files_count": 24,
   "skipped_blocked_this_run": 0,
   "new_files": [
     {
-      "filename": "2025SchoolGrades_data_20260811.zip",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/school_grades/2025SchoolGrades_data_20260811.zip",
-      "relative_path": "school_grades/2025SchoolGrades_data_20260811.zip",
-      "size_bytes": 5142014,
-      "md5": "07c362e5b1005347fc804dd299d7faf5",
-      "url": "https://download.gosa.ga.gov/SchoolGrades/2025SchoolGrades_data_20260811.zip",
+      "filename": "Graduation_Rate_2022-23_2025-06-17_14_52_53.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/Graduation_Rate_2022-23_2025-06-17_14_52_53.csv",
+      "relative_path": "graduation_rate/Graduation_Rate_2022-23_2025-06-17_14_52_53.csv",
+      "size_bytes": 2189825,
+      "md5": "9ba181865a9ea6d0b5ae7d6c65093aba",
+      "url": "https://download.gosa.ga.gov/2023/Graduation_Rate_2022-23_2025-06-17_14_52_53.csv",
       "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:02.306837"
+      "downloaded_at": "2026-12-07T18:55:33.060851"
     },
     {
-      "filename": "DISCIPLINE_Data2025.zip",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/DISCIPLINE_Data2025.zip",
-      "relative_path": "general/DISCIPLINE_Data2025.zip",
-      "size_bytes": 14681898,
-      "md5": "dee8025fd41f8725e1bda14dce46be28",
-      "url": "https://download.gosa.ga.gov/DisciplineDASH/DISCIPLINE_Data2025.zip",
+      "filename": "Graduation_Rate_2023-24_2025-06-17_15_16_08.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/Graduation_Rate_2023-24_2025-06-17_15_16_08.csv",
+      "relative_path": "graduation_rate/Graduation_Rate_2023-24_2025-06-17_15_16_08.csv",
+      "size_bytes": 2230589,
+      "md5": "7e59a2e6f8af2468d907b622e4404157",
+      "url": "https://download.gosa.ga.gov/2024/Graduation_Rate_2023-24_2025-06-17_15_16_08.csv",
       "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:03.083012"
+      "downloaded_at": "2026-12-07T18:55:33.779264"
     },
     {
-      "filename": "2026_directly_certified_district.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/2026_directly_certified_district.xlsx",
-      "relative_path": "direct_cert/2026_directly_certified_district.xlsx",
-      "size_bytes": 20876,
-      "md5": "cacd06cc5b9b2366a9261cde4eab69c1",
-      "url": "https://download.gosa.ga.gov/2026/2026_directly_certified_district.xlsx",
-      "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:03.233781"
-    },
-    {
-      "filename": "2026_directly_certified_school.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/2026_directly_certified_school.xlsx",
-      "relative_path": "direct_cert/2026_directly_certified_school.xlsx",
-      "size_bytes": 158026,
-      "md5": "83d24b8100ef0c252cbca2277f8dc611",
-      "url": "https://download.gosa.ga.gov/2026/2026_directly_certified_school.xlsx",
-      "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:03.463523"
-    },
-    {
-      "filename": "EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ell/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
-      "relative_path": "ell/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
-      "size_bytes": 60128,
-      "md5": "1542934631ef6b8037ecbbd35531327d",
-      "url": "https://download.gosa.ga.gov/2025/EL_EXIT_RATES_3YR_RPTCRD_2025_2026-02-19_00_27_20.csv",
-      "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:03.650685"
-    },
-    {
-      "filename": "2025SchoolGrades_data.zip",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/school_grades/2025SchoolGrades_data.zip",
-      "relative_path": "school_grades/2025SchoolGrades_data.zip",
-      "size_bytes": 5122753,
-      "md5": "ec4b22699b283082335847162e87825c",
-      "url": "https://download.gosa.ga.gov/SchoolGrades/2025SchoolGrades_data.zip",
-      "source": "goews_repository",
-      "downloaded_at": "2026-12-07T17:45:04.332149"
-    },
-    {
-      "filename": "2025 School Climate Star Ratings.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 School Climate Star Ratings.xlsx",
-      "relative_path": "ccrpi/2025 School Climate Star Ratings.xlsx",
-      "size_bytes": 119498,
-      "md5": "d17dc4841d992b42e2ee5c2db7623eba",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Climate Star Rating/2025 School Climate Star Ratings.xlsx",
+      "filename": "2023 CCRPI Content Mastery Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2023 CCRPI Content Mastery Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "relative_path": "ccrpi/2023 CCRPI Content Mastery Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "size_bytes": 6819491,
+      "md5": "e99452b969509bca7274616538555a60",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Content Mastery/2023 CCRPI Content Mastery Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:04.540979"
+      "downloaded_at": "2026-12-07T18:55:37.044899"
     },
     {
-      "filename": "2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
-      "relative_path": "ccrpi/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
-      "size_bytes": 6831708,
-      "md5": "40605e09aadd8c29241056f4832a6174",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Content Mastery/2025 CCRPI Content Mastery Scores, Targets, and Flags by Student Group.xlsx",
+      "filename": "2023 CCRPI Graduation Rates, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2023 CCRPI Graduation Rates, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "relative_path": "ccrpi/2023 CCRPI Graduation Rates, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "size_bytes": 733944,
+      "md5": "351fc8e8d00b78a571baced4d2ba4dc6",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2023 CCRPI Graduation Rates, Targets, and Flags by Subgroup_12_14_23.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:05.447933"
+      "downloaded_at": "2026-12-07T18:55:37.476511"
     },
     {
-      "filename": "2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
-      "relative_path": "graduation_rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
-      "size_bytes": 277648,
-      "md5": "8319d78231bef78ce919a20b00ceb254",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 4-Year Cohort Graduation Rate State District School by Student Group.xlsx",
+      "filename": "2023 On Time Graduation Rate.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2023 On Time Graduation Rate.xlsx",
+      "relative_path": "graduation_rate/2023 On Time Graduation Rate.xlsx",
+      "size_bytes": 222128,
+      "md5": "45711ddca3362617059a38b3ea0b6f7e",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2023 On Time Graduation Rate.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:05.708015"
+      "downloaded_at": "2026-12-07T18:55:37.744258"
     },
     {
-      "filename": "2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
-      "relative_path": "ccrpi/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
-      "size_bytes": 770998,
-      "md5": "bd325de2a127c883cadcd5ac6d21985f",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 CCRPI Graduation Rates, Targets, and Flags by Student Group.xlsx",
+      "filename": "2023 CCRPI Progress Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2023 CCRPI Progress Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "relative_path": "ccrpi/2023 CCRPI Progress Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
+      "size_bytes": 3580349,
+      "md5": "415e53752ff38fc2b8080698e0d9752e",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Progress/2023 CCRPI Progress Scores, Targets, and Flags by Subgroup_12_14_23.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:06.158802"
+      "downloaded_at": "2026-12-07T18:55:38.448945"
     },
     {
-      "filename": "2025 On Time Graduation Rate.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 On Time Graduation Rate.xlsx",
-      "relative_path": "graduation_rate/2025 On Time Graduation Rate.xlsx",
-      "size_bytes": 257896,
-      "md5": "ab38259483492c62fa24d12e6f6c9e94",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2025 On Time Graduation Rate.xlsx",
+      "filename": "2023 CCRPI Readiness Indicator by Subgroup_12_14_23.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2023 CCRPI Readiness Indicator by Subgroup_12_14_23.xlsx",
+      "relative_path": "ccrpi/2023 CCRPI Readiness Indicator by Subgroup_12_14_23.xlsx",
+      "size_bytes": 15743215,
+      "md5": "c3de42562a8a62e65bd5fc23ea2d32c3",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Readiness/2023 CCRPI Readiness Indicator by Subgroup_12_14_23.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:06.468635"
+      "downloaded_at": "2026-12-07T18:55:40.028768"
     },
     {
-      "filename": "2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
-      "relative_path": "ccrpi/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
-      "size_bytes": 3633050,
-      "md5": "d04a133f5d0da7c93f99e7c258b01c2f",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Progress/2025 CCRPI Progress Scores, Targets, and Flags by Student Group.xlsx",
+      "filename": "2023 CCRPI Scoring by Component_12_14_23.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2023 CCRPI Scoring by Component_12_14_23.xlsx",
+      "relative_path": "ccrpi/2023 CCRPI Scoring by Component_12_14_23.xlsx",
+      "size_bytes": 240905,
+      "md5": "fc063608a79269a001f7e2b9bb4d1bc9",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Scoring by Component/2023 CCRPI Scoring by Component_12_14_23.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:07.210150"
+      "downloaded_at": "2026-12-07T18:55:40.297024"
     },
     {
-      "filename": "2025 CCRPI Readiness Indicators by Student Group.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Readiness Indicators by Student Group.xlsx",
-      "relative_path": "ccrpi/2025 CCRPI Readiness Indicators by Student Group.xlsx",
-      "size_bytes": 15334317,
-      "md5": "5af95f7ecc96d57e86068eb99114d546",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Readiness/2025 CCRPI Readiness Indicators by Student Group.xlsx",
+      "filename": "2024 School Climate Star Ratings.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 School Climate Star Ratings.xlsx",
+      "relative_path": "ccrpi/2024 School Climate Star Ratings.xlsx",
+      "size_bytes": 107269,
+      "md5": "17725b47ca4520e6c697ce5fef3f6584",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Climate Star Rating/2024 School Climate Star Ratings.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:08.449869"
+      "downloaded_at": "2026-12-07T18:55:40.483961"
     },
     {
-      "filename": "2025 CCRPI Scoring by Component.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2025 CCRPI Scoring by Component.xlsx",
-      "relative_path": "ccrpi/2025 CCRPI Scoring by Component.xlsx",
-      "size_bytes": 246121,
-      "md5": "766a64ba845e9050360b8446a3c74f4b",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Scoring by Component/2025 CCRPI Scoring by Component.xlsx",
+      "filename": "2024 CCRPI Content Mastery Scores, Targets, and Flags.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 CCRPI Content Mastery Scores, Targets, and Flags.xlsx",
+      "relative_path": "ccrpi/2024 CCRPI Content Mastery Scores, Targets, and Flags.xlsx",
+      "size_bytes": 6802884,
+      "md5": "91466c3dcf7467eaf998b6fa4f1b8e50",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Content Mastery/2024 CCRPI Content Mastery Scores, Targets, and Flags.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:08.758052"
+      "downloaded_at": "2026-12-07T18:55:41.882672"
     },
     {
-      "filename": "2025 Pathways Graduation Rates.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2025 Pathways Graduation Rates.xlsx",
-      "relative_path": "graduation_rate/2025 Pathways Graduation Rates.xlsx",
-      "size_bytes": 49364,
-      "md5": "e75f044f9b692659bc173663604b1da3",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/CTAE/Pathway Grad Rate/2025 Pathways Graduation Rates.xlsx",
+      "filename": "2024 4-Year Cohort Graduation Rate State District School by Subgroups.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2024 4-Year Cohort Graduation Rate State District School by Subgroups.xlsx",
+      "relative_path": "graduation_rate/2024 4-Year Cohort Graduation Rate State District School by Subgroups.xlsx",
+      "size_bytes": 277486,
+      "md5": "a7bfa0a09961a54151dfe5837d3d9300",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2024 4-Year Cohort Graduation Rate State District School by Subgroups.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:08.911067"
+      "downloaded_at": "2026-12-07T18:55:42.173822"
     },
     {
-      "filename": "Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
-      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
-      "size_bytes": 8284,
-      "md5": "bfb0256209c9c65eb73f44b4126f639e",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2025 District.csv",
+      "filename": "2024 CCRPI Graduation Rates, Targets, and Flags by Subgroup.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 CCRPI Graduation Rates, Targets, and Flags by Subgroup.xlsx",
+      "relative_path": "ccrpi/2024 CCRPI Graduation Rates, Targets, and Flags by Subgroup.xlsx",
+      "size_bytes": 768414,
+      "md5": "ac1f61243ebeb2b74975df81d152691c",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2024 CCRPI Graduation Rates, Targets, and Flags by Subgroup.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:09.042856"
+      "downloaded_at": "2026-12-07T18:55:42.588277"
     },
     {
-      "filename": "Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
-      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
-      "size_bytes": 140031,
-      "md5": "4a850e9d1e326c109eb65609490115d1",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2025 School.csv",
+      "filename": "2024 On Time Graduation Rate.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2024 On Time Graduation Rate.xlsx",
+      "relative_path": "graduation_rate/2024 On Time Graduation Rate.xlsx",
+      "size_bytes": 259082,
+      "md5": "489827402eecbf4cf7eb2c2307343d0f",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Graduation Rate/2024 On Time Graduation Rate.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:09.253294"
+      "downloaded_at": "2026-12-07T18:55:42.860450"
     },
     {
-      "filename": "Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
-      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
-      "size_bytes": 8396,
-      "md5": "2c224da1cf58abdb7423c06386f9e0c9",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2026 District.csv",
+      "filename": "2024 CCRPI Progress Scores, Targets, and Flags by Subgroup.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 CCRPI Progress Scores, Targets, and Flags by Subgroup.xlsx",
+      "relative_path": "ccrpi/2024 CCRPI Progress Scores, Targets, and Flags by Subgroup.xlsx",
+      "size_bytes": 3626332,
+      "md5": "1c5a2cb1b00cda8f13e6b814921f0b3d",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Progress/2024 CCRPI Progress Scores, Targets, and Flags by Subgroup.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:09.393241"
+      "downloaded_at": "2026-12-07T18:55:43.732426"
     },
     {
-      "filename": "Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
-      "relative_path": "direct_cert/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
-      "size_bytes": 139441,
-      "md5": "d27efa0838c3d10f01f11d0326dd3898",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Demographics/Free Reduced Lunch/Free Reduced Lunch (FRL) Fiscal Year2026 School.csv",
+      "filename": "2024 CCRPI Readiness Indicator by Subgroups.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 CCRPI Readiness Indicator by Subgroups.xlsx",
+      "relative_path": "ccrpi/2024 CCRPI Readiness Indicator by Subgroups.xlsx",
+      "size_bytes": 15292508,
+      "md5": "6a5fbc4c526d24154d30a55ec958fb1c",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Readiness/2024 CCRPI Readiness Indicator by Subgroups.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:09.608412"
+      "downloaded_at": "2026-12-07T18:55:45.370788"
     },
     {
-      "filename": "WIDA-ACCESS-2025-State-Results.xlsx",
-      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ell/WIDA-ACCESS-2025-State-Results.xlsx",
-      "relative_path": "ell/WIDA-ACCESS-2025-State-Results.xlsx",
-      "size_bytes": 31791,
-      "md5": "c8cc179bb60a71e35d1f4cf038c1093f",
-      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Student Performance/WIDA ACCESS/WIDA-ACCESS-2025-State-Results.xlsx",
+      "filename": "2024 CCRPI Scoring by Component.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/ccrpi/2024 CCRPI Scoring by Component.xlsx",
+      "relative_path": "ccrpi/2024 CCRPI Scoring by Component.xlsx",
+      "size_bytes": 241164,
+      "md5": "73d49ad99d5f64af4bea160dcb313d82",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Accountability/CCRPI/Scoring by Component/2024 CCRPI Scoring by Component.xlsx",
       "source": "gadoe_georgia_insights",
-      "downloaded_at": "2026-12-07T17:45:09.760645"
+      "downloaded_at": "2026-12-07T18:55:45.652755"
+    },
+    {
+      "filename": "2023 Pathways Graduation Rates.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2023 Pathways Graduation Rates.xlsx",
+      "relative_path": "graduation_rate/2023 Pathways Graduation Rates.xlsx",
+      "size_bytes": 50174,
+      "md5": "f3d034bc9117d30f9d7a248876e5e4d2",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/CTAE/Pathway Grad Rate/2023 Pathways Graduation Rates.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:55:45.836327"
+    },
+    {
+      "filename": "2024 Pathways Graduation Rates.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/2024 Pathways Graduation Rates.xlsx",
+      "relative_path": "graduation_rate/2024 Pathways Graduation Rates.xlsx",
+      "size_bytes": 48759,
+      "md5": "6d97595929691dab81b816b67fe316c0",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/CTAE/Pathway Grad Rate/2024 Pathways Graduation Rates.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:55:46.012939"
+    },
+    {
+      "filename": "2025 - State-ES.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2025 - State-ES.xlsx",
+      "relative_path": "general/2025 - State-ES.xlsx",
+      "size_bytes": 37544265,
+      "md5": "20f4dfae27331703e455af5fad88714e",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2025 - State-ES.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:55:48.339007"
+    },
+    {
+      "filename": "2025 - State-HS.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2025 - State-HS.xlsx",
+      "relative_path": "general/2025 - State-HS.xlsx",
+      "size_bytes": 112135307,
+      "md5": "1a629a53bd21fae1ca6c9925ecc13f6b",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2025 - State-HS.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:55:55.451386"
+    },
+    {
+      "filename": "2025 - State-MS.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2025 - State-MS.xlsx",
+      "relative_path": "general/2025 - State-MS.xlsx",
+      "size_bytes": 92338387,
+      "md5": "69c5e4cd318e84b94a65708b2e7b7ddc",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2025 - State-MS.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:01.008248"
+    },
+    {
+      "filename": "2026 - State-ES.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2026 - State-ES.xlsx",
+      "relative_path": "general/2026 - State-ES.xlsx",
+      "size_bytes": 37161823,
+      "md5": "938d5174c939d674bfac9032f37cd9ce",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2026 - State-ES.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:03.714900"
+    },
+    {
+      "filename": "2026 - State-HS.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2026 - State-HS.xlsx",
+      "relative_path": "general/2026 - State-HS.xlsx",
+      "size_bytes": 107143790,
+      "md5": "6b52a16661c06efbdd04c578a236efaf",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2026 - State-HS.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:08.871080"
+    },
+    {
+      "filename": "2026 - State-MS.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2026 - State-MS.xlsx",
+      "relative_path": "general/2026 - State-MS.xlsx",
+      "size_bytes": 90748769,
+      "md5": "c843d977bca51a558ec4232403a8d52f",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia School Climate Survey/Student Responses/2026 - State-MS.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:15.421683"
+    },
+    {
+      "filename": "2024 - State Report- Elementary Schools.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2024 - State Report- Elementary Schools.xlsx",
+      "relative_path": "general/2024 - State Report- Elementary Schools.xlsx",
+      "size_bytes": 219504,
+      "md5": "6095e038098ab9e3b3fcc5c33e9d06b3",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia Student Health Survey/2024 - State Report- Elementary Schools.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:15.724430"
+    },
+    {
+      "filename": "2024 - State Report.xlsx",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/general/2024 - State Report.xlsx",
+      "relative_path": "general/2024 - State Report.xlsx",
+      "size_bytes": 327405,
+      "md5": "d583e5e3b9e38b500d13cba822985dbd",
+      "url": "https://stgadoegidatadownloads.blob.core.windows.net/datadownloads/Whole Child/Georgia Student Health Survey/2024 - State Report.xlsx",
+      "source": "gadoe_georgia_insights",
+      "downloaded_at": "2026-12-07T18:56:16.083409"
     }
   ],
-  "refetched_files": [],
+  "refetched_files": [
+    {
+      "filename": "Graduation_Rate_2024-25_2026-02-19_00_32_26.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/Graduation_Rate_2024-25_2026-02-19_00_32_26.csv",
+      "relative_path": "graduation_rate/Graduation_Rate_2024-25_2026-02-19_00_32_26.csv",
+      "size_bytes": 2096373,
+      "md5": "84be582690c610c4007c4d7a179e11e2",
+      "url": "https://download.gosa.ga.gov/2025/Graduation_Rate_2024-25_2026-02-19_00_32_26.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T18:55:34.347413"
+    },
+    {
+      "filename": "5-Year_Graduation_Rate_2022-23_2025-01-14_16_53_10.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/5-Year_Graduation_Rate_2022-23_2025-01-14_16_53_10.csv",
+      "relative_path": "graduation_rate/5-Year_Graduation_Rate_2022-23_2025-01-14_16_53_10.csv",
+      "size_bytes": 2366310,
+      "md5": "1ed0de04d8e88dc4a60a465bd38e47b1",
+      "url": "https://download.gosa.ga.gov/2024/5-Year_Graduation_Rate_2022-23_2025-01-14_16_53_10.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T18:55:34.906056"
+    },
+    {
+      "filename": "5-Year_Graduation_Rate_2023-24_2026-02-19_00_32_26.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/5-Year_Graduation_Rate_2023-24_2026-02-19_00_32_26.csv",
+      "relative_path": "graduation_rate/5-Year_Graduation_Rate_2023-24_2026-02-19_00_32_26.csv",
+      "size_bytes": 2245435,
+      "md5": "0278ae8b31e99bfba4f938a42a5c74e9",
+      "url": "https://download.gosa.ga.gov/2025/5-Year_Graduation_Rate_2023-24_2026-02-19_00_32_26.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T18:55:35.399311"
+    },
+    {
+      "filename": "Graduation_Rate_2023-24_2025-01-14_16_53_10.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/Graduation_Rate_2023-24_2025-01-14_16_53_10.csv",
+      "relative_path": "graduation_rate/Graduation_Rate_2023-24_2025-01-14_16_53_10.csv",
+      "size_bytes": 2228570,
+      "md5": "5b78d6562a94ae312b1a3bde9c8290d4",
+      "url": "https://download.gosa.ga.gov/2024/Graduation_Rate_2023-24_2025-01-14_16_53_10.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T18:55:35.856827"
+    },
+    {
+      "filename": "Graduation_Rate_2022-23_2023-12-15_18_55_15.csv",
+      "filepath": "/home/antigravity/nic-carroll/Georgia-School-Data/server/data/gosa/graduation_rate/Graduation_Rate_2022-23_2023-12-15_18_55_15.csv",
+      "relative_path": "graduation_rate/Graduation_Rate_2022-23_2023-12-15_18_55_15.csv",
+      "size_bytes": 1968683,
+      "md5": "58d782f68a4e2ffcd81e8d81099ad9ec",
+      "url": "https://download.gosa.ga.gov/2023/Graduation_Rate_2022-23_2023-12-15_18_55_15.csv",
+      "source": "goews_repository",
+      "downloaded_at": "2026-12-07T18:55:36.252692"
+    }
+  ],
   "updated_files": [],
   "blocked_files": [],
   "coverage_by_category": {
@@ -300,6 +411,8 @@
     },
     "ccrpi": {
       "years_present": [
+        2023,
+        2024,
         2025
       ],
       "missing_years_in_range": [],
@@ -523,11 +636,14 @@
     },
     "general": {
       "years_present": [
-        2025
+        2024,
+        2025,
+        2026
       ],
       "missing_years_in_range": [],
       "unreachable_years_blocked_by_source": [],
       "sources": [
+        "gadoe_georgia_insights",
         "goews_repository"
       ]
     },

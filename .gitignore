@@ -62,6 +62,10 @@ server/data/gosa/enrollment_profile/
 # client/data/enrollment/ is INTENTIONALLY NOT ignored -- same reason as
 # client/data/milestones/ above.
 
+# Same pattern for School Profile accountability/climate/graduation + Georgia Insights catalog
+server/data/gosa/accountability_profile/
+server/data/gosa/catalog/
+
 # Same pattern again for the Third-Party Application Registry data
 # (regenerate with server/scripts/build_thirdparty_apps_data.py, sourced
 # from Georgia Southern's live vendor-review Google Sheet) -- just avoiding

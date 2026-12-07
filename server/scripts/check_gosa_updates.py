@@ -215,7 +215,9 @@ def fetch_gadoe_insights_links():
         models_data = json.loads(read_url_bytes(models_req, timeout=30).decode("utf-8"))
         model_id = models_data["models"][0]["id"]
 
-        # Query Data Download List excluding per-district Climate/Health survey files
+        # Query Data Download List for Tab 1 ('General' = State/System/School rollup files),
+        # while Tabs 2 & 3 ('Individual System' and 'Individual School' per-entity workbooks)
+        # are indexed directly by build_georgia_insights_catalog.py and build_school_profile_accountability.py.
         payload = {
             "version": "1.0.0",
             "queries": [
@@ -260,51 +262,15 @@ def fetch_gadoe_insights_links():
                                         "Where": [
                                             {
                                                 "Condition": {
-                                                    "Not": {
-                                                        "Expression": {
-                                                            "In": {
-                                                                "Expressions": [
-                                                                    {
-                                                                        "Column": {
-                                                                            "Expression": {"SourceRef": {"Source": "d"}},
-                                                                            "Property": "Subcategory 1",
-                                                                        }
-                                                                    }
-                                                                ],
-                                                                "Values": [
-                                                                    [{"Literal": {"Value": f"'{s}'"}}]
-                                                                    for s in sorted(GADOE_EXCLUDED_SUBCATEGORIES)
-                                                                ],
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                "Condition": {
                                                     "Comparison": {
                                                         "ComparisonKind": 0,
                                                         "Left": {
                                                             "Column": {
                                                                 "Expression": {"SourceRef": {"Source": "d"}},
-                                                                "Property": "School_ID",
+                                                                "Property": "File_Type",
                                                             }
                                                         },
-                                                        "Right": {"Literal": {"Value": "null"}},
-                                                    }
-                                                }
-                                            },
-                                            {
-                                                "Condition": {
-                                                    "Comparison": {
-                                                        "ComparisonKind": 0,
-                                                        "Left": {
-                                                            "Column": {
-                                                                "Expression": {"SourceRef": {"Source": "d"}},
-                                                                "Property": "System_ID",
-                                                            }
-                                                        },
-                                                        "Right": {"Literal": {"Value": "null"}},
+                                                        "Right": {"Literal": {"Value": "'General'"}},
                                                     }
                                                 }
                                             },

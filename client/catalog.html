@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="columbia-county">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Catalog &amp; Dictionary | Georgia Educational Analytics</title>
+  <meta name="description" content="Searchable directory of all official GaDOE Georgia Insights Data Downloads (State/System/School Files, Individual System Files, Individual School Files), GOEWS downloadable archives, and the official GaDOE Data Elements Dictionary." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root[data-brand="columbia-county"] {
+      --brand-id: "columbia-county";
+      --brand-name: "Columbia County School District";
+      --brand-primary: rgb(0, 2, 93);
+      --brand-secondary: rgb(217, 35, 46);
+      --brand-accent: rgb(0, 85, 165);
+      --brand-bg: #F8FAFC;
+      --brand-surface: #FFFFFF;
+      --brand-text-primary: #0F172A;
+      --brand-text-secondary: #475569;
+      --brand-border: #E2E8F0;
+      --brand-font: 'Barlow', 'Inter', system-ui, sans-serif;
+    }
+
+    :root[data-brand="georgia-southern"] {
+      --brand-id: "georgia-southern";
+      --brand-name: "Georgia Southern University";
+      --brand-primary: rgb(0, 19, 68);
+      --brand-secondary: rgb(185, 131, 45);
+      --brand-accent: rgb(104, 202, 235);
+      --brand-bg: #F4F6F9;
+      --brand-surface: #FFFFFF;
+      --brand-text-primary: #0F172A;
+      --brand-text-secondary: #475569;
+      --brand-border: #E2E8F0;
+      --brand-font: 'Merriweather', 'Inter', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--brand-font);
+      background-color: var(--brand-bg);
+      color: var(--brand-text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border-bottom: 4px solid var(--brand-secondary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-branding { display: flex; align-items: center; gap: 1rem; }
+    .header-logo {
+      width: 44px; height: 44px;
+      background: #FFFFFF;
+      color: var(--brand-primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .header-title h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+    .header-title p { font-size: 0.8rem; opacity: 0.85; font-family: 'Inter', sans-serif; }
+
+    .page-nav {
+      background: var(--brand-surface);
+      border-bottom: 1px solid var(--brand-border);
+      padding: 0 2rem;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+    .page-nav a {
+      padding: 0.75rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-text-secondary);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      flex: none;
+    }
+    .page-nav a:hover { color: var(--brand-primary); }
+    .page-nav a.active {
+      color: var(--brand-primary);
+      border-bottom-color: var(--brand-secondary);
+    }
+
+    .dev-preview-widget {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.92);
+      color: #E2E8F0;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      border: 1px dashed #F59E0B;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', monospace;
+      font-size: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .dev-preview-label {
+      color: #FBBF24;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .dev-preview-widget select {
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 0.25rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .main-container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .hero-card {
+      background: var(--brand-surface);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      border: 1px solid var(--brand-border);
+      border-left: 5px solid var(--brand-primary);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 1.5rem;
+    }
+    .hero-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      margin-bottom: 0.6rem;
+    }
+    .hero-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--brand-text-secondary);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Primary section tablist (Modern Web Guidance accessible tabs pattern) */
+    .catalog-tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.25rem;
+      background: var(--brand-surface);
+      border: 1px solid var(--brand-border);
+      border-radius: 12px 12px 0 0;
+      padding: 0 1rem;
+    }
+    .catalog-tab {
+      position: relative;
+      flex: none;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.95rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand-text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .catalog-tab:hover { color: var(--brand-primary); }
+    .catalog-tab[aria-selected="true"] {
+      color: var(--brand-primary);
+    }
+    .catalog-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--brand-secondary);
+    }
+    .tab-count-chip {
+      display: inline-block;
+      margin-left: 0.4rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--brand-text-secondary);
+      font-size: 0.74rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .catalog-tab[aria-selected="true"] .tab-count-chip {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    /* Styles live on .panel-inner rather than [role="tabpanel"] so hidden="until-found"
+       never leaves empty padding/borders rendered */
+    .panel-inner {
+      background: var(--brand-surface);
+      border: 1px solid var(--brand-border);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      margin-bottom: 2rem;
+    }
+
+    /* Sub-tab scope pills matching Georgia Insights' 3 tabs + GOEWS Archive */
+    .scope-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--brand-border);
+    }
+    .scope-pill {
+      flex: none;
+      appearance: none;
+      border: 1px solid var(--brand-border);
+      background: #F8FAFC;
+      color: var(--brand-text-primary);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .scope-pill:hover { border-color: var(--brand-accent); }
+    .scope-pill[aria-pressed="true"] {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+    .control-box { display: flex; flex-direction: column; gap: 0.35rem; }
+    .control-box.wide { grid-column: span 2; }
+    @media (max-width: 640px) { .control-box.wide { grid-column: span 1; } }
+    .control-box label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-text-primary);
+    }
+    .control-box select,
+    .control-box input[type="search"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--brand-border);
+      background: #F8FAFC;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--brand-text-primary);
+      font-family: 'Inter', sans-serif;
+    }
+    .control-box select:focus,
+    .control-box input[type="search"]:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(0, 85, 165, 0.12);
+    }
+
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--brand-text-secondary);
+      font-family: 'Inter', sans-serif;
+    }
+    .reset-btn {
+      background: var(--brand-surface);
+      border: 1px solid var(--brand-border);
+      border-radius: 7px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #F8FAFC; }
+
+    .catalog-table-wrap {
+      overflow-x: auto;
+      max-height: 640px;
+      overflow-y: auto;
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
+    }
+    table.catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      font-family: 'Inter', sans-serif;
+    }
+    table.catalog-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #F8FAFC;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-text-secondary);
+      border-bottom: 1px solid var(--brand-border);
+      white-space: nowrap;
+    }
+    table.catalog-table td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--brand-border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    table.catalog-table tbody tr:hover { background: #F8FAFC; }
+
+    .cat-primary { font-weight: 700; color: var(--brand-text-primary); }
+    .cat-sub { font-size: 0.77rem; color: var(--brand-text-secondary); }
+    .ext-badge {
+      display: inline-block;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      letter-spacing: 0.03em;
+    }
+    .ext-badge.csv { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .ext-badge.pdf { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .ext-badge.zip { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+
+    .dl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dl-link:hover { opacity: 0.9; }
+
+    .load-more-bar {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .load-more-btn {
+      background: var(--brand-surface);
+      border: 1px solid var(--brand-border);
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      cursor: pointer;
+    }
+    .load-more-btn:hover { background: #F8FAFC; }
+
+    .coll-chip {
+      display: inline-block;
+      margin: 0.1rem 0.25rem 0.1rem 0;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: var(--brand-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--brand-border);
+    }
+    .tag-chip {
+      display: inline-block;
+      margin: 0.1rem 0.25rem 0.1rem 0;
+      padding: 0.14rem 0.45rem;
+      border-radius: 5px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .valid-val-list {
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--brand-text-secondary);
+    }
+    .valid-val-list li {
+      padding: 0.1rem 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    details.val-details summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEV-ONLY: brand preview widget. Remove before production launch. -->
+  <div class="dev-preview-widget" id="devPreviewWidget">
+    <span class="dev-preview-label">Preview brand</span>
+    <select onchange="switchTheme(this.value)">
+      <option value="columbia-county">Columbia County Schools</option>
+      <option value="georgia-southern">Georgia Southern University</option>
+    </select>
+  </div>
+
+  <header class="app-header">
+    <div class="header-branding">
+      <div class="header-logo" id="headerLogo">GA</div>
+      <div class="header-title">
+        <h1 id="headerTitle">Georgia Educational Analytics</h1>
+        <p>Publicly Available GOEWS and GaDOE Performance Data, Explored &amp; Compared</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="Site sections">
+    <a href="index.html">Data Drilldown</a>
+    <a href="regression.html">Regression Analysis</a>
+    <a href="schoolprofile.html">School Profile</a>
+    <a href="slides.html">Slide Deck Builder</a>
+    <a href="catalog.html" class="active" aria-current="page">Data Catalog</a>
+  </nav>
+
+  <main class="main-container">
+
+    <div class="hero-card">
+      <h2>Official Georgia Data Downloads &amp; Data Elements Dictionary</h2>
+      <p>
+        Browse and download every public K-12 dataset published across all three tabs of
+        <strong>GaDOE Georgia Insights Data Downloads</strong> (State/System/School Files, Individual System
+        Files, and Individual School Files) plus the <strong>GOEWS Downloadable Data Archive</strong>, or look up
+        official field definitions and valid value codes from the <strong>GaDOE Georgia Insights Data Elements
+        Dictionary</strong>.
+      </p>
+    </div>
+
+    <div class="catalog-tablist" role="tablist" aria-label="Georgia Insights catalog sections" id="catalogTablist">
+      <button type="button" role="tab" class="catalog-tab" id="tabDownloads" aria-selected="true" tabindex="0" onclick="activateCatalogTab('downloads')">
+        Data Downloads<span class="tab-count-chip" id="downloadsTabCount">...</span>
+      </button>
+      <button type="button" role="tab" class="catalog-tab" id="tabElements" aria-selected="false" tabindex="-1" onclick="activateCatalogTab('elements')">
+        Data Elements Dictionary<span class="tab-count-chip" id="elementsTabCount">...</span>
+      </button>
+    </div>
+
+    <!-- Panel 1: Data Downloads -->
+    <div role="tabpanel" id="panelDownloads" aria-labelledby="tabDownloads">
+      <div class="panel-inner">
+        <div class="scope-bar" role="group" aria-label="Filter downloads by Georgia Insights tab">
+          <button type="button" class="scope-pill" data-scope="general" aria-pressed="true" onclick="setDownloadScope('general')">State / System / School Files (<span id="cntGeneral">0</span>)</button>
+          <button type="button" class="scope-pill" data-scope="system" aria-pressed="false" onclick="setDownloadScope('system')">Individual System Files (<span id="cntSystem">0</span>)</button>
+          <button type="button" class="scope-pill" data-scope="school" aria-pressed="false" onclick="setDownloadScope('school')">Individual School Files (<span id="cntSchool">0</span>)</button>
+          <button type="button" class="scope-pill" data-scope="goews" aria-pressed="false" onclick="setDownloadScope('goews')">GOEWS Archive (<span id="cntGoews">0</span>)</button>
+          <button type="button" class="scope-pill" data-scope="all" aria-pressed="false" onclick="setDownloadScope('all')">All Files (<span id="cntAll">0</span>)</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-box wide">
+            <label for="dlSearchInput">Keyword, School, or File Search</label>
+            <input type="search" id="dlSearchInput" placeholder="Search by school, district, subject, CCRPI, FTE, Milestones..." oninput="onDownloadFiltersChanged()" />
+          </div>
+          <div class="control-box">
+            <label for="dlCategorySelect">Data Category</label>
+            <select id="dlCategorySelect" onchange="onDownloadCategoryChanged()">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="control-box">
+            <label for="dlSubcatSelect">Subcategory</label>
+            <select id="dlSubcatSelect" onchange="onDownloadFiltersChanged()">
+              <option value="">All Subcategories</option>
+            </select>
+          </div>
+          <div class="control-box">
+            <label for="dlYearSelect">School Year</label>
+            <select id="dlYearSelect" onchange="onDownloadFiltersChanged()">
+              <option value="">All Years</option>
+            </select>
+          </div>
+          <div class="control-box" id="dlSystemBox">
+            <label for="dlSystemSelect">County / District</label>
+            <select id="dlSystemSelect" onchange="onDownloadFiltersChanged()">
+              <option value="">All Districts</option>
+            </select>
+          </div>
+          <div class="control-box">
+            <label for="dlFormatSelect">File Type</label>
+            <select id="dlFormatSelect" onchange="onDownloadFiltersChanged()">
+              <option value="">All Formats</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <div id="dlResultsSummary" aria-live="polite">Loading official data downloads catalog...</div>
+          <button type="button" class="reset-btn" onclick="resetDownloadFilters()">Reset Filters</button>
+        </div>
+
+        <div class="catalog-table-wrap" tabindex="0" role="region" aria-label="Official Georgia education downloadable data files">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th scope="col">Category &amp; Subcategory</th>
+                <th scope="col">Year</th>
+                <th scope="col">Scope / Entity</th>
+                <th scope="col">File Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Official File</th>
+              </tr>
+            </thead>
+            <tbody id="dlTableBody">
+              <tr><td colspan="6">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="load-more-bar" id="dlLoadMoreBar" style="display:none;">
+          <button type="button" class="load-more-btn" id="dlLoadMoreBtn" onclick="showMoreDownloads()">Show more files</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Data Elements Dictionary -->
+    <div role="tabpanel" id="panelElements" aria-labelledby="tabElements" hidden="until-found">
+      <div class="panel-inner">
+        <div class="controls-grid">
+          <div class="control-box wide">
+            <label for="elSearchInput">Search Data Elements &amp; Definitions</label>
+            <input type="search" id="elSearchInput" placeholder="Search element name, definition, or code (e.g. FTE, 504, Attendance, Diploma)..." oninput="renderElementsTable()" />
+          </div>
+          <div class="control-box">
+            <label for="elCollectionSelect">Data Collection</label>
+            <select id="elCollectionSelect" onchange="renderElementsTable()">
+              <option value="">All Collections</option>
+            </select>
+          </div>
+          <div class="control-box">
+            <label for="elTagSelect">Domain Tag</label>
+            <select id="elTagSelect" onchange="renderElementsTable()">
+              <option value="">All Tags</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <div id="elResultsSummary" aria-live="polite">Loading official GaDOE Data Elements Dictionary...</div>
+          <button type="button" class="reset-btn" onclick="resetElementFilters()">Reset Filters</button>
+        </div>
+
+        <div class="catalog-table-wrap" tabindex="0" role="region" aria-label="Official GaDOE Data Elements Dictionary">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:22%;">Data Element</th>
+                <th scope="col" style="width:38%;">Official Definition</th>
+                <th scope="col" style="width:16%;">Data Collections &amp; Tags</th>
+                <th scope="col" style="width:24%;">Valid Values</th>
+              </tr>
+            </thead>
+            <tbody id="elTableBody">
+              <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let DOWNLOADS_CATALOG = null;
+    let ELEMENTS_CATALOG = null;
+    let ACTIVE_SCOPE = 'general';
+    let FILTERED_DOWNLOADS = [];
+    let VISIBLE_DOWNLOAD_LIMIT = 75;
+    const PAGE_STEP = 75;
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    /* Accessible tab switching (selection follows focus on arrow keys; syncs beforematch) */
+    function activateCatalogTab(which, moveFocus = false) {
+      const isDownloads = which === 'downloads';
+      const tabDl = document.getElementById('tabDownloads');
+      const tabEl = document.getElementById('tabElements');
+      const panelDl = document.getElementById('panelDownloads');
+      const panelEl = document.getElementById('panelElements');
+
+      tabDl.setAttribute('aria-selected', isDownloads ? 'true' : 'false');
+      tabEl.setAttribute('aria-selected', isDownloads ? 'false' : 'true');
+      tabDl.tabIndex = isDownloads ? 0 : -1;
+      tabEl.tabIndex = isDownloads ? -1 : 0;
+
+      if (isDownloads) {
+        panelDl.removeAttribute('hidden');
+        panelEl.setAttribute('hidden', 'until-found');
+        if (moveFocus) tabDl.focus();
+      } else {
+        panelEl.removeAttribute('hidden');
+        panelDl.setAttribute('hidden', 'until-found');
+        if (moveFocus) tabEl.focus();
+      }
+    }
+
+    document.getElementById('catalogTablist').addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const current = document.getElementById('tabDownloads').getAttribute('aria-selected') === 'true' ? 'downloads' : 'elements';
+        activateCatalogTab(current === 'downloads' ? 'elements' : 'downloads', true);
+      }
+    });
+    document.getElementById('panelDownloads').addEventListener('beforematch', () => activateCatalogTab('downloads'));
+    document.getElementById('panelElements').addEventListener('beforematch', () => activateCatalogTab('elements'));
+
+    async function initCatalogPage() {
+      try {
+        const [dlResp, elResp] = await Promise.all([
+          fetch('data/catalog/data_downloads.json'),
+          fetch('data/catalog/data_elements.json'),
+        ]);
+        DOWNLOADS_CATALOG = dlResp.ok ? await dlResp.json() : null;
+        ELEMENTS_CATALOG = elResp.ok ? await elResp.json() : null;
+      } catch (e) {
+        console.error('Could not load catalog files', e);
+      }
+
+      if (DOWNLOADS_CATALOG) {
+        const tc = DOWNLOADS_CATALOG.tabCounts || {};
+        const total = (DOWNLOADS_CATALOG.files || []).length;
+        document.getElementById('downloadsTabCount').textContent = total.toLocaleString();
+        document.getElementById('cntGeneral').textContent = (tc.general || 0).toLocaleString();
+        document.getElementById('cntSystem').textContent = (tc.system || 0).toLocaleString();
+        document.getElementById('cntSchool').textContent = (tc.school || 0).toLocaleString();
+        document.getElementById('cntGoews').textContent = (tc.goews || 0).toLocaleString();
+        document.getElementById('cntAll').textContent = total.toLocaleString();
+        populateDownloadFilterOptions(true);
+        applyDownloadFilters();
+      } else {
+        document.getElementById('dlResultsSummary').textContent = 'Could not load data/catalog/data_downloads.json.';
+      }
+
+      if (ELEMENTS_CATALOG) {
+        document.getElementById('elementsTabCount').textContent = (ELEMENTS_CATALOG.totalElements || 0).toLocaleString();
+        populateElementFilterOptions();
+        renderElementsTable();
+      } else {
+        document.getElementById('elResultsSummary').textContent = 'Could not load data/catalog/data_elements.json.';
+      }
+    }
+
+    function scopeFiles() {
+      if (!DOWNLOADS_CATALOG) return [];
+      const all = DOWNLOADS_CATALOG.files || [];
+      return ACTIVE_SCOPE === 'all' ? all : all.filter(r => r.t === ACTIVE_SCOPE);
+    }
+
+    function setDownloadScope(scope) {
+      ACTIVE_SCOPE = scope;
+      document.querySelectorAll('.scope-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.scope === scope ? 'true' : 'false');
+      });
+      document.getElementById('dlCategorySelect').value = '';
+      document.getElementById('dlSubcatSelect').value = '';
+      populateDownloadFilterOptions(true);
+      applyDownloadFilters();
+    }
+
+    function populateDownloadFilterOptions(resetSubcat) {
+      if (!DOWNLOADS_CATALOG) return;
+      const files = scopeFiles();
+      const cats = DOWNLOADS_CATALOG.categories || [];
+      const sub1s = DOWNLOADS_CATALOG.subcategories1 || [];
+      const systemsMap = DOWNLOADS_CATALOG.systems || {};
+
+      const catSelect = document.getElementById('dlCategorySelect');
+      const prevCat = catSelect.value;
+      const catSet = new Set();
+      const yearSet = new Set();
+      const fmtSet = new Set();
+      const sysCodes = new Set();
+
+      files.forEach(r => {
+        if (r.c >= 0 && cats[r.c]) catSet.add(cats[r.c]);
+        if (r.y) yearSet.add(r.y);
+        if (r.ft) fmtSet.add(r.ft);
+        if (r.sy) sysCodes.add(r.sy);
+      });
+
+      catSelect.innerHTML = '<option value="">All Categories</option>' +
+        Array.from(catSet).sort().map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      if (catSet.has(prevCat)) catSelect.value = prevCat;
+
+      populateSubcategoryOptions(resetSubcat ? '' : document.getElementById('dlSubcatSelect').value);
+
+      const yrSelect = document.getElementById('dlYearSelect');
+      const prevYr = yrSelect.value;
+      yrSelect.innerHTML = '<option value="">All Years</option>' +
+        Array.from(yearSet).sort().reverse().map(y => `<option value="${escapeHTML(y)}">${escapeHTML(y)}</option>`).join('');
+      if (yearSet.has(prevYr)) yrSelect.value = prevYr;
+
+      const sysBox = document.getElementById('dlSystemBox');
+      const sysSelect = document.getElementById('dlSystemSelect');
+      const prevSys = sysSelect.value;
+      if (!sysCodes.size) {
+        sysBox.style.display = 'none';
+        sysSelect.value = '';
+      } else {
+        sysBox.style.display = '';
+        const sortedSys = Array.from(sysCodes).sort((a, b) => (systemsMap[a] || a).localeCompare(systemsMap[b] || b));
+        sysSelect.innerHTML = '<option value="">All Districts</option>' +
+          sortedSys.map(code => `<option value="${escapeHTML(code)}">${escapeHTML(systemsMap[code] || code)} [${escapeHTML(code)}]</option>`).join('');
+        if (sysCodes.has(prevSys)) sysSelect.value = prevSys;
+      }
+
+      const fmtSelect = document.getElementById('dlFormatSelect');
+      const prevFmt = fmtSelect.value;
+      fmtSelect.innerHTML = '<option value="">All Formats</option>' +
+        Array.from(fmtSet).sort().map(f => `<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
+      if (fmtSet.has(prevFmt)) fmtSelect.value = prevFmt;
+    }
+
+    function populateSubcategoryOptions(keepValue) {
+      if (!DOWNLOADS_CATALOG) return;
+      const files = scopeFiles();
+      const cats = DOWNLOADS_CATALOG.categories || [];
+      const sub1s = DOWNLOADS_CATALOG.subcategories1 || [];
+      const selectedCat = document.getElementById('dlCategorySelect').value;
+      const subSet = new Set();
+      files.forEach(r => {
+        const cName = r.c >= 0 ? cats[r.c] : '';
+        if (selectedCat && cName !== selectedCat) return;
+        if (r.s1 >= 0 && sub1s[r.s1]) subSet.add(sub1s[r.s1]);
+      });
+      const subSelect = document.getElementById('dlSubcatSelect');
+      subSelect.innerHTML = '<option value="">All Subcategories</option>' +
+        Array.from(subSet).sort().map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+      if (keepValue && subSet.has(keepValue)) subSelect.value = keepValue;
+    }
+
+    function onDownloadCategoryChanged() {
+      populateSubcategoryOptions('');
+      onDownloadFiltersChanged();
+    }
+
+    function onDownloadFiltersChanged() {
+      VISIBLE_DOWNLOAD_LIMIT = PAGE_STEP;
+      applyDownloadFilters();
+    }
+
+    function resetDownloadFilters() {
+      document.getElementById('dlSearchInput').value = '';
+      document.getElementById('dlCategorySelect').value = '';
+      populateSubcategoryOptions('');
+      document.getElementById('dlYearSelect').value = '';
+      document.getElementById('dlSystemSelect').value = '';
+      document.getElementById('dlFormatSelect').value = '';
+      onDownloadFiltersChanged();
+    }
+
+    function resolveFileUrl(rec) {
+      const base = (DOWNLOADS_CATALOG.baseUrls || [])[rec.b] || '';
+      if (!base) return rec.u;
+      const encodedRel = rec.u.split('/').map(seg => encodeURIComponent(seg)).join('/');
+      return base + encodedRel;
+    }
+
+    function applyDownloadFilters() {
+      if (!DOWNLOADS_CATALOG) return;
+      const cats = DOWNLOADS_CATALOG.categories || [];
+      const sub1s = DOWNLOADS_CATALOG.subcategories1 || [];
+      const sub2s = DOWNLOADS_CATALOG.subcategories2 || [];
+      const systemsMap = DOWNLOADS_CATALOG.systems || {};
+
+      const q = (document.getElementById('dlSearchInput').value || '').trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/) : [];
+      const selCat = document.getElementById('dlCategorySelect').value;
+      const selSub = document.getElementById('dlSubcatSelect').value;
+      const selYr = document.getElementById('dlYearSelect').value;
+      const selSys = document.getElementById('dlSystemSelect').value;
+      const selFmt = document.getElementById('dlFormatSelect').value;
+
+      FILTERED_DOWNLOADS = scopeFiles().filter(r => {
+        const cName = r.c >= 0 ? cats[r.c] : '';
+        const s1Name = r.s1 >= 0 ? sub1s[r.s1] : '';
+        if (selCat && cName !== selCat) return false;
+        if (selSub && s1Name !== selSub) return false;
+        if (selYr && r.y !== selYr) return false;
+        if (selSys && r.sy !== selSys) return false;
+        if (selFmt && r.ft !== selFmt) return false;
+        if (tokens.length) {
+          const s2Name = r.s2 >= 0 ? sub2s[r.s2] : '';
+          const sysName = r.sy ? (systemsMap[r.sy] || r.sy) : (r.sn || '');
+          const hay = `${cName} ${s1Name} ${s2Name} ${r.y || ''} ${r.fn || ''} ${sysName} ${r.sy || ''} ${r.sh || ''} ${r.sc || ''} ${r.d || ''}`.toLowerCase();
+          for (let i = 0; i < tokens.length; i++) {
+            if (!hay.includes(tokens[i])) return false;
+          }
+        }
+        return true;
+      });
+
+      renderDownloadsRows();
+    }
+
+    function renderDownloadsRows() {
+      const tbody = document.getElementById('dlTableBody');
+      const summary = document.getElementById('dlResultsSummary');
+      const moreBar = document.getElementById('dlLoadMoreBar');
+      const moreBtn = document.getElementById('dlLoadMoreBtn');
+
+      const total = FILTERED_DOWNLOADS.length;
+      if (!total) {
+        summary.textContent = '0 matching files found. Try broadening your search or filters.';
+        tbody.innerHTML = '<tr><td colspan="6">No official files match the current filter combination.</td></tr>';
+        moreBar.style.display = 'none';
+        return;
+      }
+
+      const shown = FILTERED_DOWNLOADS.slice(0, VISIBLE_DOWNLOAD_LIMIT);
+      summary.textContent = `Showing ${shown.length.toLocaleString()} of ${total.toLocaleString()} official file${total === 1 ? '' : 's'}`;
+
+      const cats = DOWNLOADS_CATALOG.categories || [];
+      const sub1s = DOWNLOADS_CATALOG.subcategories1 || [];
+      const sub2s = DOWNLOADS_CATALOG.subcategories2 || [];
+      const lvls = DOWNLOADS_CATALOG.levels || [];
+      const systemsMap = DOWNLOADS_CATALOG.systems || {};
+
+      tbody.innerHTML = shown.map(r => {
+        const cName = r.c >= 0 ? cats[r.c] : '';
+        const s1Name = r.s1 >= 0 ? sub1s[r.s1] : '';
+        const s2Name = r.s2 >= 0 ? sub2s[r.s2] : '';
+        const subLine = [s1Name, s2Name].filter(Boolean).join(' · ');
+
+        let scopeLabel = r.lv >= 0 ? lvls[r.lv] : '';
+        if (r.sh) {
+          const sysLabel = r.sy ? (systemsMap[r.sy] || r.sy) : '';
+          scopeLabel = `${r.sh}${sysLabel ? ` (${sysLabel})` : ''}${r.sc ? ` [${r.sc}]` : ''}`;
+        } else if (r.sy || r.sn) {
+          const sysLabel = r.sy ? (systemsMap[r.sy] || r.sy) : r.sn;
+          scopeLabel = `${sysLabel}${r.sy ? ` [District ${r.sy}]` : ''}`;
+        }
+        if (r.gb) scopeLabel += ` · ${r.gb}`;
+
+        const extLower = (r.ft || '').toLowerCase();
+        const badgeClass = extLower === 'csv' ? 'csv' : extLower === 'pdf' ? 'pdf' : extLower === 'zip' ? 'zip' : '';
+        const href = resolveFileUrl(r);
+
+        return `
+          <tr>
+            <td>
+              <div class="cat-primary">${escapeHTML(cName)}</div>
+              ${subLine ? `<div class="cat-sub">${escapeHTML(subLine)}</div>` : ''}
+            </td>
+            <td>${escapeHTML(r.y || 'N/A')}</td>
+            <td>${escapeHTML(scopeLabel)}</td>
+            <td>
+              <div class="cat-primary">${escapeHTML(r.fn)}</div>
+              ${r.d ? `<div class="cat-sub">${escapeHTML(r.d)}</div>` : ''}
+            </td>
+            <td><span class="ext-badge ${badgeClass}">${escapeHTML(r.ft)}</span></td>
+            <td><a class="dl-link" href="${escapeHTML(href)}" target="_blank" rel="noopener">Download ↗</a></td>
+          </tr>
+        `;
+      }).join('');
+
+      if (total > shown.length) {
+        const rem = total - shown.length;
+        moreBar.style.display = 'block';
+        moreBtn.textContent = `Show ${Math.min(PAGE_STEP, rem)} more (${rem.toLocaleString()} remaining)`;
+      } else {
+        moreBar.style.display = 'none';
+      }
+    }
+
+    function showMoreDownloads() {
+      VISIBLE_DOWNLOAD_LIMIT += PAGE_STEP;
+      renderDownloadsRows();
+    }
+
+    /* Data Elements Dictionary */
+    function populateElementFilterOptions() {
+      const collSelect = document.getElementById('elCollectionSelect');
+      collSelect.innerHTML = '<option value="">All Collections</option>' +
+        (ELEMENTS_CATALOG.collections || []).map(c =>
+          `<option value="${escapeHTML(c.abbr)}">${escapeHTML(c.name)}</option>`
+        ).join('');
+
+      const tagSelect = document.getElementById('elTagSelect');
+      tagSelect.innerHTML = '<option value="">All Tags</option>' +
+        (ELEMENTS_CATALOG.tags || []).map(t =>
+          `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`
+        ).join('');
+    }
+
+    function resetElementFilters() {
+      document.getElementById('elSearchInput').value = '';
+      document.getElementById('elCollectionSelect').value = '';
+      document.getElementById('elTagSelect').value = '';
+      renderElementsTable();
+    }
+
+    function renderElementsTable() {
+      if (!ELEMENTS_CATALOG) return;
+      const q = (document.getElementById('elSearchInput').value || '').trim().toLowerCase();
+      const tokens = q ? q.split(/\s+/) : [];
+      const selColl = document.getElementById('elCollectionSelect').value;
+      const selTag = document.getElementById('elTagSelect').value;
+
+      const matches = (ELEMENTS_CATALOG.elements || []).filter(el => {
+        if (selColl && !(el.collections || []).some(c => c.abbr === selColl)) return false;
+        if (selTag && !(el.tags || []).includes(selTag)) return false;
+        if (tokens.length) {
+          const hay = `${el.name} ${el.definition} ${(el.collections || []).map(c => c.name).join(' ')} ${(el.tags || []).join(' ')} ${(el.validValues || []).join(' ')}`.toLowerCase();
+          for (let i = 0; i < tokens.length; i++) {
+            if (!hay.includes(tokens[i])) return false;
+          }
+        }
+        return true;
+      });
+
+      const summary = document.getElementById('elResultsSummary');
+      const tbody = document.getElementById('elTableBody');
+      summary.textContent = `Showing ${matches.length.toLocaleString()} of ${(ELEMENTS_CATALOG.totalElements || 0).toLocaleString()} official GaDOE data elements`;
+
+      if (!matches.length) {
+        tbody.innerHTML = '<tr><td colspan="4">No data elements match your current search or filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = matches.map(el => {
+        const collBadges = (el.collections || []).map(c =>
+          `<span class="coll-chip" title="${escapeHTML(c.name)}">${escapeHTML(c.abbr)}</span>`
+        ).join('');
+        const tagBadges = (el.tags || []).map(t =>
+          `<span class="tag-chip">${escapeHTML(t)}</span>`
+        ).join('');
+
+        const vals = el.validValues || [];
+        let valsHtml = '<span class="cat-sub">See definition</span>';
+        if (vals.length && vals.length <= 5) {
+          valsHtml = `<ul class="valid-val-list">${vals.map(v => `<li>${escapeHTML(v)}</li>`).join('')}</ul>`;
+        } else if (vals.length > 5) {
+          const preview = vals.slice(0, 3).map(v => `<li>${escapeHTML(v)}</li>`).join('');
+          const rest = vals.slice(3).map(v => `<li>${escapeHTML(v)}</li>`).join('');
+          valsHtml = `
+            <ul class="valid-val-list">${preview}</ul>
+            <details class="val-details">
+              <summary>Show all ${vals.length} valid values</summary>
+              <ul class="valid-val-list" style="margin-top:0.25rem;">${rest}</ul>
+            </details>
+          `;
+        }
+
+        const nameHtml = el.url
+          ? `<a href="${escapeHTML(el.url)}" target="_blank" rel="noopener" style="color:var(--brand-primary); font-weight:800;">${escapeHTML(el.name)} ↗</a>`
+          : `<span class="cat-primary">${escapeHTML(el.name)}</span>`;
+
+        return `
+          <tr>
+            <td>${nameHtml}</td>
+            <td>${escapeHTML(el.definition || 'No narrative definition published.')}</td>
+            <td>${collBadges}${tagBadges ? `<div style="margin-top:0.25rem;">${tagBadges}</div>` : ''}</td>
+            <td>${valsHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function switchTheme(brandId) {
+      document.documentElement.setAttribute('data-brand', brandId);
+      if (brandId === 'georgia-southern') {
+        document.getElementById('headerLogo').innerText = 'GS';
+        document.getElementById('headerTitle').innerText = 'Georgia Southern Educational Analytics';
+      } else {
+        document.getElementById('headerLogo').innerText = 'GA';
+        document.getElementById('headerTitle').innerText = 'Georgia Educational Analytics';
+      }
+    }
+
+    initCatalogPage();
+  </script>
+</body>
+</html>
